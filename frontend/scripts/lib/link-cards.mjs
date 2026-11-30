@@ -85,19 +85,42 @@ const rowService = (row) => {
 };
 
 /** Pairs each entry with its entry-index record: by id, else by a unique provider + source name. */
+/** `type:owner/repo` with any `--service` suffix removed, lower-cased. */
+const repositoryProvider = (provider) => String(provider ?? "").toLowerCase().replace(/--[^/]*$/, "");
+
+/**
+ * Pairs catalogue entries with entry-index records (install ids, relation ids):
+ * by id, then by a unique provider + source name. Entries still unpaired fall
+ * back to the same repository (service suffix removed) + source name, narrowed
+ * by the definition-file path when several records share the name. A pair is
+ * kept only when exactly one unclaimed record fits.
+ */
 export function pairIndexRecords(entries, records) {
   const byId = new Map(records.map(record => [record.id, record]));
   const byName = new Map();
+  const byRepositoryName = new Map();
   for (const record of records) {
     const name = key(record.provider, record.source_name);
     byName.set(name, [...(byName.get(name) ?? []), record]);
+    const loose = key(repositoryProvider(record.provider), record.source_name);
+    byRepositoryName.set(loose, [...(byRepositoryName.get(loose) ?? []), record]);
   }
   const paired = new Map();
+  const claimed = new Set();
+  const pending = [];
   for (const entry of entries) {
     const direct = byId.get(entry.id);
     const named = byName.get(key(entry.provider, entry.source_name)) ?? [];
     const record = direct ?? (named.length === 1 ? named[0] : undefined);
-    if (record) paired.set(entry.id, record);
+    if (record) { paired.set(entry.id, record); claimed.add(record.id); } else pending.push(entry);
+  }
+  for (const entry of pending) {
+    const candidates = (byRepositoryName.get(key(repositoryProvider(entry.provider), entry.source_name)) ?? []).filter(record => !claimed.has(record.id));
+    const { path } = parseSourceRef(entry.source_ref);
+    const narrowed = candidates.length > 1 && path ? candidates.filter(record => (record.evidence ?? []).includes(path)) : candidates;
+    if (narrowed.length !== 1) continue;
+    paired.set(entry.id, narrowed[0]);
+    claimed.add(narrowed[0].id);
   }
   return paired;
 }

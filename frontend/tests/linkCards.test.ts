@@ -121,4 +121,33 @@ describe("pairIndexRecords", () => {
     expect(paired.get("cli:o/r/b")?.id).toBe("cli:o/r/b-hash");
     expect(paired.has("cli:o/r/c")).toBe(false);
   });
+
+  it("matches a provider with a service suffix to the plain repository provider", () => {
+    const entries = [entry("mcp:o/r--svc/tool_a", "mcp", "mcp:o/r--svc", "tool_a", "src/server.py")];
+    const records = [indexRecord("mcp:o/r/tool_a", "mcp", "mcp:o/r", "tool_a", "O/R")];
+    expect(pairIndexRecords(entries, records).get("mcp:o/r--svc/tool_a")?.id).toBe("mcp:o/r/tool_a");
+  });
+
+  it("separates same-named records by the definition file path, each record claimed once", () => {
+    const entries = [
+      entry("cli:o/r/m--wrapper", "cli", "cli:o/r", "m", "packages/cli-wrapper/package.json"),
+      entry("cli:o/r/m--cli", "cli", "cli:o/r", "m", "packages/cli/package.json"),
+      entry("cli:o/r/m--root", "cli", "cli:o/r", "m", blob("O/R", "pyproject.toml")),
+    ];
+    const records = [
+      indexRecord("cli:o/r/m-1", "cli", "cli:o/r", "m", "O/R", ["packages/cli-wrapper/package.json"]),
+      indexRecord("cli:o/r/m-2", "cli", "cli:o/r", "m", "O/R", ["packages/cli/package.json"]),
+      indexRecord("cli:o/r/m-3", "cli", "cli:o/r", "m", "O/R", ["pyproject.toml"]),
+    ];
+    const paired = pairIndexRecords(entries, records);
+    expect([...paired].map(([id, record]) => [id, record.id])).toEqual([
+      ["cli:o/r/m--wrapper", "cli:o/r/m-1"], ["cli:o/r/m--cli", "cli:o/r/m-2"], ["cli:o/r/m--root", "cli:o/r/m-3"],
+    ]);
+  });
+
+  it("leaves an entry unpaired when the path does not single out one record", () => {
+    const entries = [entry("cli:o/r/m", "cli", "cli:o/r", "m", "other/package.json")];
+    const records = [indexRecord("cli:o/r/m-1", "cli", "cli:o/r", "m", "O/R", ["a/package.json"]), indexRecord("cli:o/r/m-2", "cli", "cli:o/r", "m", "O/R", ["b/package.json"])];
+    expect(pairIndexRecords(entries, records).size).toBe(0);
+  });
 });

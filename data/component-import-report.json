@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "frontendBaseCommit": "311c4d60bf86d331c239a8f57b90df00beb8df23",
+  "frontendBaseCommit": "ea25e2eeba68d9635cb8566d8ec34236133552a4",
   "upstreamRepository": "uni-medical/awesome-dsh-med-plugin",
   "upstream": {
     "entries": {
@@ -67,7 +67,7 @@
   "counts": {
     "entries": 10425,
     "entryIndexRecords": 10425,
-    "entriesPairedWithIndex": 10384,
+    "entriesPairedWithIndex": 10425,
     "cards": 10432,
     "entryTableRows": 10432,
     "exported": 10859,
@@ -154,25 +154,25 @@
   "relations": {
     "source": "data/capabilities/component-relations.json",
     "upstreamRelations": 15102,
-    "catalogueEdges": 2640,
+    "catalogueEdges": 2675,
     "byType": {
-      "alternative_to": 620,
+      "alternative_to": 621,
       "data-flow": 278,
-      "declared-use": 1201,
+      "declared-use": 1223,
       "precedes": 4,
-      "requires": 527,
+      "requires": 539,
       "shared-input": 9,
       "wrapper": 1
     },
-    "componentsWithRelations": 2861,
+    "componentsWithRelations": 2895,
     "skipped": {
       "provides": 13312,
       "unknownType": 0,
-      "outsideCatalogue": 144,
+      "outsideCatalogue": 109,
       "selfLoop": 0,
       "duplicate": 50
     },
-    "componentsWithInstallHint": 10384
+    "componentsWithInstallHint": 10425
   },
   "paperPlugins": {
     "source": "data/paper-plugin-inventory.json",
@@ -203,9 +203,9 @@
     }
   },
   "outputs": {
-    "indexBytes": 8276132,
+    "indexBytes": 8276579,
     "detailShards": 128,
-    "detailBytes": 42870698,
+    "detailBytes": 42899026,
     "largestShardBytes": 419786
   }
 }
