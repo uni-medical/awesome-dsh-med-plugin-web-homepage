@@ -55,7 +55,7 @@ export function LandingHero() {
   const { locale } = useUiLanguage();
   const copy = landingCopy[locale];
   return <section className="landing-hero">
-    <div className="landing-hero-copy"><span className="landing-eyebrow">{copy.eyebrow}</span><h1>{copy.title}<br/><span>{copy.titleAccent}</span></h1><p>{copy.description}</p>
+    <div className="landing-hero-copy"><span className="landing-eyebrow">{copy.eyebrow}</span><h1>{copy.title}<span>{copy.titleAccent}</span></h1><p>{copy.description}</p>
       <div className="landing-actions"><Link viewTransition className="landing-primary" to="/marketplace">{copy.browse}<span aria-hidden="true">↗</span></Link><a className="landing-secondary" href={repositoryUrl}>GitHub <span aria-hidden="true">↗</span></a></div>
       <a className="landing-explore" href="#research-path"><span aria-hidden="true">↓</span>{copy.explore}</a>
     </div>

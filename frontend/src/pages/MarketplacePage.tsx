@@ -46,7 +46,7 @@ function FilterMenu({ indexed, params, onToggle, onSet }: { indexed: ReturnType<
   </details>;
 }
 
-/** Capability environment plus the four runtime mechanism classes, so the catalogue reads as more than a tool list. */
+/** Domain resources plus the four runtime control classes (the paper's two layers). */
 function HarnessCoverage({ indexed, params, active, onPick }: { indexed: ReturnType<typeof useComponents>["indexed"]; params: URLSearchParams; active: HarnessLayer | ""; onPick: (layer: HarnessLayer) => void }) {
   const { c, mechanisms, mechanismCoverage, adaptation, formatNumber } = useComponentCopy();
   const [showAdaptation, setShowAdaptation] = useState(false);

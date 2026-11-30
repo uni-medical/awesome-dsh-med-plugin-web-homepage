@@ -28,19 +28,19 @@ const en = {
   addToPlan: "Add to plan",
   removeFromPlan: "Remove from plan",
   inPlan: "In plan",
-  filterMechanism: "Runtime mechanism",
-  mechanismPlugin: "Mechanism plugin",
+  filterMechanism: "Runtime control",
+  mechanismPlugin: "Runtime control plugin",
   nativeMechanism: "Native DSH mechanism",
   nativeDescription: "A runtime mechanism built into DSH, at a pinned revision. Some paper mechanism plugins declare that they can replace it in specific profile setups; see the related components.",
   nativeInstall: "Built into DSH and installed with the pinned DSH; no separate install.",
   coverageTitle: "Harness coverage",
-  coverageTools: "Capability environment",
+  coverageTools: "Domain resources",
   adaptToggle: "How each layer plugs in",
   adaptHide: "Hide how each layer plugs in",
   adaptProvides: "Plugins provide",
   adaptSplit: "Preset and profile",
-  coverageMechanisms: "Runtime mechanisms",
-  coverageHint: "The capability environment supplies the tools, data, knowledge and skills medical tasks need. Runtime mechanisms fall into four classes, generated from papers.",
+  coverageMechanisms: "Runtime controls",
+  coverageHint: "Domain resources supply the knowledge, data interfaces and analysis tools medical tasks need. Runtime controls fall into four classes; their plugins are generated from papers.",
   paperSource: "Source paper",
   sourceCode: "Source code",
   formalInstallNote: "Installed from the formal inventory: get the complete formal-inventory directory, set DSH_MED_FORMAL_INVENTORY to its path, then run the commands.",
@@ -191,19 +191,19 @@ const zh: ComponentCopy = {
   addToPlan: "加入方案",
   removeFromPlan: "移出方案",
   inPlan: "已在方案",
-  filterMechanism: "运行机制",
-  mechanismPlugin: "机制插件",
+  filterMechanism: "运行控制",
+  mechanismPlugin: "运行控制插件",
   nativeMechanism: "DSH 原生机制",
-  nativeDescription: "DSH 内置的运行机制，版本固定。部分论文机制插件声明可在特定 Profile 装配下替换它，详见关联组件。",
+  nativeDescription: "DSH 内置的默认运行控制，版本固定。部分论文运行控制插件声明可在特定 Profile 装配下替换它，详见关联组件。",
   nativeInstall: "DSH 内置，随固定版本的 DSH 一起安装，无需单独安装。",
   coverageTitle: "覆盖范围",
-  coverageTools: "能力环境",
+  coverageTools: "领域资源",
   adaptToggle: "查看适配方式",
   adaptHide: "收起适配方式",
   adaptProvides: "插件提供",
   adaptSplit: "Preset 与 Profile 分工",
-  coverageMechanisms: "运行机制",
-  coverageHint: "能力环境提供医学任务所需的工具、数据、知识和技能；运行机制归并为四类，插件由论文生成。",
+  coverageMechanisms: "运行控制",
+  coverageHint: "领域资源提供医学任务所需的知识、数据接口和分析工具；运行控制分为四类，插件由论文生成。",
   paperSource: "来源论文",
   sourceCode: "源码",
   formalInstallNote: "从正式集合安装：先获取完整的 formal-inventory 目录，把 DSH_MED_FORMAL_INVENTORY 设为它的路径，再运行下面的命令。",
@@ -330,8 +330,8 @@ const zh: ComponentCopy = {
 export const componentCopy = { en, zh };
 
 export const TYPE_LABELS: Record<"en" | "zh", Record<ComponentType, string>> = {
-  en: { skill: "Skill", mcp: "MCP", cli: "CLI", "dsh-plugin": "DSH plugin" },
-  zh: { skill: "Skill", mcp: "MCP", cli: "CLI", "dsh-plugin": "DSH 插件" },
+  en: { skill: "Skill", mcp: "MCP", cli: "CLI", "dsh-plugin": "Harness Plugin" },
+  zh: { skill: "Skill", mcp: "MCP", cli: "CLI", "dsh-plugin": "Harness 插件" },
 };
 
 export const GROUP_LABELS: Record<"en" | "zh", Record<DomainGroup, string>> = {
@@ -341,7 +341,7 @@ export const GROUP_LABELS: Record<"en" | "zh", Record<DomainGroup, string>> = {
 
 /** The four runtime mechanism classes, named as in the project's harness overview. */
 export const MECHANISM_LABELS: Record<"en" | "zh", Record<MechanismRole, string>> = {
-  en: { orchestration: "Orchestration", contextMemory: "Context and Memory", evaluationFeedback: "Evaluation and Feedback", permissions: "Permissions and Governance" },
+  en: { orchestration: "Execution orchestration", contextMemory: "Context and memory", evaluationFeedback: "Evaluation and feedback", permissions: "Permission governance" },
   zh: { orchestration: "执行编排", contextMemory: "上下文与记忆", evaluationFeedback: "评价反馈", permissions: "权限治理" },
 };
 
@@ -364,7 +364,7 @@ export const MECHANISM_COVERAGE: Record<"en" | "zh", Record<MechanismRole, strin
 /** Display order of the mechanism classes (harness overview). */
 export const MECHANISM_ORDER: readonly MechanismRole[] = ["orchestration", "contextMemory", "permissions", "evaluationFeedback"];
 
-/** Layers of the harness: the capability environment, then the mechanism classes. */
+/** Layers of the harness: domain resources, then the runtime control classes. */
 export type HarnessLayer = "capability" | MechanismRole;
 export const HARNESS_LAYERS: readonly HarnessLayer[] = ["capability", ...MECHANISM_ORDER];
 
@@ -388,7 +388,7 @@ export const HARNESS_ADAPTATION: Record<"en" | "zh", Record<HarnessLayer, { prov
 
 /** Labels for risk levels; the Chinese wording matches the upstream verdicts. */
 export const RISK_LABELS: Record<"en" | "zh", Record<RiskLevel | "none", string>> = {
-  en: { green: "No risk found in this review", amber: "Needs confirmation", red: "Not recommended", grey: "Not yet assessed", none: "No evaluation" },
+  en: { green: "No risk identified", amber: "Needs confirmation", red: "Not recommended", grey: "Not yet assessed", none: "No evaluation" },
   zh: { green: "暂未发现风险", amber: "需确认", red: "不建议安装", grey: "尚未评估", none: "暂无评估" },
 };
 

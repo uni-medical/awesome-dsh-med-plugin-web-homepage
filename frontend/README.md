@@ -1,4 +1,4 @@
-# Medical Component Market frontend
+# Sage-Med-Harness (书生·青囊) frontend
 
 This directory contains the Vite + React site deployed by GitHub Pages: the home page, the component ecosystem (`/marketplace`), the capability map (`/graph`) and settings.
 

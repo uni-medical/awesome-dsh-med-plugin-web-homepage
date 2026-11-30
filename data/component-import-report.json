@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "frontendBaseCommit": "a1ad9f757451f9d4a96134b5d3efabf3b8671ca9",
+  "frontendBaseCommit": "311c4d60bf86d331c239a8f57b90df00beb8df23",
   "upstreamRepository": "uni-medical/awesome-dsh-med-plugin",
   "upstream": {
     "entries": {

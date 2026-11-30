@@ -1,4 +1,5 @@
 import { LandingHeader, LandingHero, LandingMotionLayer } from "../components/Landing";
+import { MetaHarnessSection } from "../components/MetaHarnessSection";
 import { ScrollJourney } from "../components/ScrollJourney";
 import { landingCopy } from "../lib/landing";
 import { useUiLanguage } from "../state/useUiLanguage";
@@ -11,6 +12,7 @@ export function HomePage() {
     <LandingMotionLayer/>
     <LandingHeader/>
     <LandingHero/>
+    <MetaHarnessSection/>
     <section className="landing-principles" aria-labelledby="principles-title">
       <div className="landing-section-heading"><span className="landing-eyebrow">{copy.path}</span><h2 id="principles-title">{copy.principles}</h2></div>
       <div className="landing-principle-grid">{[

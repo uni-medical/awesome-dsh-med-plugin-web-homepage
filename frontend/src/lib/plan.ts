@@ -43,8 +43,8 @@ export function formatPlan(items: readonly PlanItem[]): string {
 const SETUP_GUIDE_URL = "https://github.com/uni-medical/awesome-dsh-med-plugin/blob/integrate/README.metaharness.zh.md";
 
 const SCRIPT_COPY = {
-  en: { header: (count: number) => `Plan: ${count} components (Medical Component Market)`, setup: `Requires the dsh-med CLI and the pinned DSH: ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}: no upstream install entry; get it from https://github.com/${repo}`, formal: "Mechanism plugins install from the formal inventory: copy the complete formal-inventory directory and export DSH_MED_FORMAL_INVENTORY=<its path> first" },
-  zh: { header: (count: number) => `方案：${count} 个组件（Medical Component Market）`, setup: `需要先安装 dsh-med CLI 与固定版本 DSH：${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}：上游没有安装条目，请从来源仓库获取 https://github.com/${repo}`, formal: "机制插件从正式集合安装：先复制完整的 formal-inventory 目录，并 export DSH_MED_FORMAL_INVENTORY=<该目录路径>" },
+  en: { header: (count: number) => `Plan: ${count} components (Sage-Med-Harness)`, setup: `Requires the dsh-med CLI and the pinned DSH: ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}: no upstream install entry; get it from https://github.com/${repo}`, formal: "Runtime control plugins install from the formal inventory: copy the complete formal-inventory directory and export DSH_MED_FORMAL_INVENTORY=<its path> first" },
+  zh: { header: (count: number) => `方案：${count} 个组件（书生·青囊）`, setup: `需要先安装 dsh-med CLI 与固定版本 DSH：${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}：上游没有安装条目，请从来源仓库获取 https://github.com/${repo}`, formal: "运行控制插件从正式集合安装：先复制完整的 formal-inventory 目录，并 export DSH_MED_FORMAL_INVENTORY=<该目录路径>" },
 };
 
 /**
