@@ -177,6 +177,12 @@ function main() {
     byRisk: count(evaluated.map(item => item.risk)),
     byMechanism: count(summaries.filter(item => item.mechanism && !item.native).map(item => item.mechanism)),
     papers: new Set(summaries.map(item => item.paper).filter(Boolean)).size,
+    // Paper layers: domain resources (tools) and runtime control plugins; native DSH controls are graph nodes only.
+    layers: {
+      domainResources: summaries.filter(item => !item.mechanism && !item.native).length,
+      runtimeControls: summaries.filter(item => item.mechanism && !item.native).length,
+      baseControls: summaries.filter(item => item.native).length,
+    },
     upstream: Object.fromEntries(Object.entries(upstream).map(([name, source]) => [name, { branch: source.branch, commit: source.commit, committedAt: source.committedAt }])),
   };
   writeJson(join(frontendDir, "src/data/componentSummary.json"), summary);

@@ -3,7 +3,7 @@ import { expandQueryTerms } from "./capabilitySearch";
 
 /** URL parameters owned by the component list filters. */
 export const FILTER_KEYS = ["q", "layer", "group", "type", "risk", "fn", "mech"] as const;
-/** `layer=capability`: the capability environment (tools), without runtime mechanisms. */
+/** `layer=capability`: domain resources (tools), without runtime controls. */
 export const CAPABILITY_LAYER = "capability";
 /** Former group for mechanism plugins; kept so old links still list them. */
 const LEGACY_MECHANISM_GROUP = "mechanisms";

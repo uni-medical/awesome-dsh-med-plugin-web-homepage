@@ -301,7 +301,7 @@ export const EVALUATION_GLOSSARY_EN: Record<string, string> = {
   "SDK安装与部署": "SDK installation and deployment",
   "技能（Skill）": "Skill",
   "命令行工具": "Command-line tool",
-  "DSH 插件": "DSH plugin",
+  "DSH 插件": "Harness Plugin",
   "MCP 服务": "MCP server",
   "患者或公众": "Patients or the public",
   "开发者": "Developers",
@@ -455,5 +455,5 @@ export const EVALUATION_GLOSSARY_EN: Record<string, string> = {
   "云平台与商业科研服务": "Cloud platforms and commercial research services",
   "不建议安装": "Not recommended",
   "需确认": "Needs confirmation",
-  "暂未发现风险": "No risk found in this review",
+  "暂未发现风险": "No risk identified",
 };

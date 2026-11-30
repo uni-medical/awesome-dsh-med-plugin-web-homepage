@@ -77,7 +77,7 @@ describe("plan", () => {
     const other = { id: "b", name: "Line\nbreak; rm -rf /", type: "skill" as const, repo: "x/y" };
     const script = formatInstallScript([item, other], new Map([["a", "mcp:o/r/a-1"], ["b", null]]), "en");
     expect(script.split("\n")).toEqual([
-      ": 'Plan: 2 components (Medical Component Market)'",
+      ": 'Plan: 2 components (Sage-Med-Harness)'",
       expect.stringMatching(/^: 'Requires the dsh-med CLI/),
       ": 'PubMed Search'",
       "dsh-med install 'mcp:o/r/a-1' --profile medical",
@@ -89,7 +89,7 @@ describe("plan", () => {
   it("tells the reader to point DSH_MED_FORMAL_INVENTORY at the formal inventory when the plan has mechanism plugins", () => {
     const mechanism = { id: "dsh-plugin:user/added/x", name: "Memory layer", type: "dsh-plugin" as const, repo: "uni-medical/awesome-dsh-med-plugin" };
     const lines = formatInstallScript([mechanism], new Map([[mechanism.id, mechanism.id]]), "en", new Set([mechanism.id])).split("\n");
-    expect(lines[2]).toMatch(/^: 'Mechanism plugins install from the formal inventory: .*DSH_MED_FORMAL_INVENTORY/);
+    expect(lines[2]).toMatch(/^: 'Runtime control plugins install from the formal inventory: .*DSH_MED_FORMAL_INVENTORY/);
     expect(lines.at(-1)).toBe("dsh-med install 'dsh-plugin:user/added/x' --profile medical");
     expect(formatInstallScript([mechanism], new Map([[mechanism.id, mechanism.id]]), "en")).not.toContain("DSH_MED_FORMAL_INVENTORY");
   });

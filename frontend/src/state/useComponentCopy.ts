@@ -13,7 +13,7 @@ export function useComponentCopy() {
   const types = TYPE_LABELS[locale];
   const mechanisms = MECHANISM_LABELS[locale];
   return {
-    /** "Mechanism plugin · Context and Memory" for mechanism plugins, the component type otherwise. */
+    /** "Runtime control plugin · Context and memory" for paper plugins, the component type otherwise. */
     kindOf: (item: Labelled) => {
       const kind = item.native ? c.nativeMechanism : item.mechanism ? c.mechanismPlugin : types[item.type];
       return item.mechanism ? `${kind} · ${mechanisms[item.mechanism]}` : kind;

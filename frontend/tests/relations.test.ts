@@ -50,7 +50,7 @@ describe("English evaluation text", () => {
   });
 
   it("translates known values, footers and sources, and leaves free text as published", () => {
-    expect(evaluationText("en", "暂未发现风险")).toBe("No risk found in this review");
+    expect(evaluationText("en", "暂未发现风险")).toBe("No risk identified");
     expect(evaluationText("zh", "暂未发现风险")).toBe("暂未发现风险");
     expect(evaluationText("en", "检测日期 2026-11-03 · 代码版本 77f5361")).toBe("Checked 2026-11-03 · code version 77f5361");
     expect(evaluationText("en", "judge")).toBe("AI review");
