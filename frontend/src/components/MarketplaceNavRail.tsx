@@ -17,7 +17,7 @@ function RailIcon({ name }: { name: IconName }) {
 export function MarketplaceNavRail() {
   const { zh, t, toggleLocale } = useUiLanguage();
   return <nav className="market-rail" aria-label={t("nav.navigation")}>
-    <NavLink viewTransition className="rail-brand" to="/" aria-label={t("nav.brandHome")}>M</NavLink>
+    <NavLink viewTransition className="rail-brand" to="/" aria-label={t("nav.brandHome")}><img src={`${import.meta.env.BASE_URL}images/sage-med-harness-logo.png`} alt="" aria-hidden="true"/></NavLink>
     <div className="rail-links">
       <NavLink viewTransition className="rail-item" to="/" end aria-label={t("nav.home")} data-label={t("nav.home")}><RailIcon name="home"/></NavLink>
       <NavLink viewTransition className="rail-item" to="/marketplace" aria-label={t("nav.marketplace")} data-label={t("nav.marketplace")}><RailIcon name="search"/></NavLink>

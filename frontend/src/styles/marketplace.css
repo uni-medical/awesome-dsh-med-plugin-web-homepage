@@ -901,3 +901,7 @@ html[data-motion="reduced"] .marketplace-workbench .rail-item::before { animatio
   border-radius: 11px;
   background: var(--theme-input-bg, rgba(20, 36, 57, .74));
 }
+
+/* Logo image inside the rail brand mark */
+.marketplace-workbench .rail-brand { overflow: hidden; padding: 0; }
+.marketplace-workbench .rail-brand img { display: block; width: 100%; height: 100%; object-fit: cover; }
