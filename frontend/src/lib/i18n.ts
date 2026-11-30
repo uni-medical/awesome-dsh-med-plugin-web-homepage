@@ -180,7 +180,7 @@ const en = {
   "settings.reduced": "Reduced",
   "app.notFound": "Page not found",
   "app.returnHome": "Return home",
-  "app.footer": "Inclusion is not medical validation or a safety guarantee. Evaluation cards come from automated scanning and AI review, not from people or medical experts. Inspect the source and license before use.",
+  "app.footer": "Inclusion is not medical validation or a safety guarantee. Audit cards come from automated scanning and AI review, not from people or medical experts. Inspect the source and license before use.",
   "app.snapshot": "Preview · pinned upstream snapshot",
 } as const;
 
@@ -366,7 +366,7 @@ const zh: Record<TranslationKey, string> = {
   "settings.reduced": "减少动效",
   "app.notFound": "页面不存在",
   "app.returnHome": "返回首页",
-  "app.footer": "收录不代表医学有效性或安全保证。评估卡来自自动扫描与 AI 评审，未经人工或医学专家审核。使用前请检查来源与许可证。",
+  "app.footer": "收录不代表医学有效性或安全保证。审计卡来自自动扫描与 AI 评审，未经人工或医学专家审核。使用前请检查来源与许可证。",
   "app.snapshot": "预览 · 固定上游快照",
 };
 
