@@ -154,7 +154,7 @@ function MedicalPanel({ detail, card, copy }: { detail: ComponentDetail; card: E
         {items.map(item => <div className="medical-item" key={`${item.code}-${item.text}`}><p lang="zh-CN">{item.text}</p><small>{item.code} · {e(item.label)}</small></div>)}
       </div>)}
       {medical.audience && <p className="panel-sub">{c.audience}: {e(medical.audience)}{medical.expertReview ? ` · ${c.expertReview}` : ""}</p>}
-      {medical.authorStatements.length > 0 && <div className="panel-field"><span>{c.authorStatements}</span>{medical.authorStatements.map(item => <p key={item.text}>{item.text}</p>)}</div>}
+      {medical.authorStatements.length > 0 && <div className="panel-field"><span>{c.authorStatements}</span><div className="panel-field-list">{medical.authorStatements.map(item => <p key={item.text}>{item.text}</p>)}</div></div>}
     </>}
     {detail.capabilities.map((capability, index) => <CapabilityBlock key={`${capability.task}-${index}`} capability={capability} c={c}/>)}
     <RawFields detail={detail} c={c}/>

@@ -189,6 +189,8 @@ html[data-motion="reduced"] .component-dialog[open] { animation: none; }
 .panel-field { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: baseline; margin: 8px 0; }
 .panel-field > span { color: var(--theme-muted, #8ea3c0); font-size: 13px; }
 .panel-field > p { margin: 0; }
+.panel-field-list { display: grid; gap: 6px; min-width: 0; }
+.panel-field-list > p { margin: 0; }
 .detail-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .detail-chips span { padding: 5px 10px; border-radius: 4px; color: var(--theme-text, #b7c6dd); background: var(--theme-control-bg, rgba(183, 219, 255, .06)); font-size: 13px; }
 .quality-layout { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 16px; align-items: center; }
