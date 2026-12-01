@@ -40,7 +40,6 @@ const en = {
   "filter.domain": "Domain",
   "filter.sourceTier": "Source tier",
   "filter.license": "License",
-  "filter.disclosure": "Stable is present in the reviewed main snapshot. Candidate is present only in the automated discovery snapshot. Neither is a verification badge.",
   "results.noDescription": "No source description provided.",
   "results.updated": "Updated",
   "results.viewDetails": "View details",
@@ -82,7 +81,6 @@ const en = {
   "details.generatedVisual": "Generated neutral visual",
   "details.visualMissing": "Visual source not available",
   "details.disclosure": "Disclosure",
-  "details.disclosureText": "Stable means present in the reviewed main snapshot; Candidate means present only in the automated discovery snapshot. Neither indicates medical validation, security review, compatibility, or quality.",
   "details.visualGithub": "GitHub owner avatar",
   "details.visualHomepage": "Official homepage icon",
   "details.visualGenerated": "Generated neutral visual",
@@ -181,8 +179,6 @@ const en = {
   "settings.reduced": "Reduced",
   "app.notFound": "Page not found",
   "app.returnHome": "Return home",
-  "app.footer": "Inclusion is not medical validation or a safety guarantee. Audit cards come from automated scanning and AI review, not from people or medical experts. Inspect the source and license before use.",
-  "app.snapshot": "Preview · pinned upstream snapshot",
 } as const;
 
 type TranslationKey = keyof typeof en;
@@ -227,7 +223,6 @@ const zh: Record<TranslationKey, string> = {
   "filter.domain": "领域",
   "filter.sourceTier": "来源层级",
   "filter.license": "许可证",
-  "filter.disclosure": "Stable 表示项目存在于已审阅的主快照；Candidate 表示项目仅存在于自动发现快照。两者都不代表验证或认证。",
   "results.noDescription": "来源未提供项目简介。",
   "results.updated": "更新于",
   "results.viewDetails": "查看详情",
@@ -269,7 +264,6 @@ const zh: Record<TranslationKey, string> = {
   "details.generatedVisual": "生成的中性图标",
   "details.visualMissing": "未提供图标来源",
   "details.disclosure": "使用说明",
-  "details.disclosureText": "Stable 表示项目存在于已审阅的主快照；Candidate 表示项目仅存在于自动发现快照。两者均不代表医学有效性、安全审查、兼容性或质量认证。",
   "details.visualGithub": "GitHub 所有者头像",
   "details.visualHomepage": "官方主页图标",
   "details.visualGenerated": "生成的中性图标",
@@ -368,8 +362,6 @@ const zh: Record<TranslationKey, string> = {
   "settings.reduced": "减少动效",
   "app.notFound": "页面不存在",
   "app.returnHome": "返回首页",
-  "app.footer": "收录不代表医学有效性或安全保证。审计卡来自自动扫描与 AI 评审，未经人工或医学专家审核。使用前请检查来源与许可证。",
-  "app.snapshot": "预览 · 固定上游快照",
 };
 
 const copy = { en, zh };

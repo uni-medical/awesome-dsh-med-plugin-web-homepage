@@ -91,8 +91,8 @@ export type RelationType = (typeof RELATION_TYPES)[number];
 
 export interface ComponentRelation { direction: "out" | "in"; type: RelationType; otherId: string; condition: string | null; }
 
-/** Upstream install hint: the entry-index id used by `dsh-med inspect/install`. */
-/** `formalInventory`: installed from the shipped formal-inventory directory (DSH_MED_FORMAL_INVENTORY). */
+/** Upstream install hint: the entry-index id used by `sagemed-cli inspect/install`. */
+/** `formalInventory`: a paper plugin from the formal inventory (installed by id like any other component). */
 export interface InstallHint { entryId: string; installability: string; verification: string; trust: string; requires: string[]; formalInventory?: boolean; }
 
 /** Directed catalogue edge between two components (ids). */

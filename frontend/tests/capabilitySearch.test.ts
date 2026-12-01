@@ -73,25 +73,17 @@ describe("plan", () => {
     expect(formatPlan(added)).toBe("1. PubMed Search (mcp · o/r) — a");
   });
 
-  it("formats a dsh-med install script, noting items without an install entry", () => {
+  it("formats a sagemed-cli install script, noting items without an install entry", () => {
     const other = { id: "b", name: "Line\nbreak; rm -rf /", type: "skill" as const, repo: "x/y" };
     const script = formatInstallScript([item, other], new Map([["a", "mcp:o/r/a-1"], ["b", null]]), "en");
     expect(script.split("\n")).toEqual([
       ": 'Plan: 2 components (Sage-Med-Harness)'",
-      expect.stringMatching(/^: 'Requires the dsh-med CLI/),
+      expect.stringMatching(/^: 'Install sagemed-cli first \(Node\.js 24\.9\+\): npm install -g sagemed-cli/),
       ": 'PubMed Search'",
-      "dsh-med install 'mcp:o/r/a-1' --profile medical",
+      "sagemed-cli install 'mcp:o/r/a-1'",
       ": 'Line break; rm -rf /: no upstream install entry; get it from https://github.com/x/y'",
     ]);
-    expect(formatInstallScript([item], new Map([["a", "it's"]]), "zh")).toContain("dsh-med install 'it'\\''s' --profile medical");
-  });
-
-  it("tells the reader to point DSH_MED_FORMAL_INVENTORY at the formal inventory when the plan has mechanism plugins", () => {
-    const mechanism = { id: "dsh-plugin:user/added/x", name: "Memory layer", type: "dsh-plugin" as const, repo: "uni-medical/awesome-dsh-med-plugin" };
-    const lines = formatInstallScript([mechanism], new Map([[mechanism.id, mechanism.id]]), "en", new Set([mechanism.id])).split("\n");
-    expect(lines[2]).toMatch(/^: 'Runtime control plugins install from the formal inventory: .*DSH_MED_FORMAL_INVENTORY/);
-    expect(lines.at(-1)).toBe("dsh-med install 'dsh-plugin:user/added/x' --profile medical");
-    expect(formatInstallScript([mechanism], new Map([[mechanism.id, mechanism.id]]), "en")).not.toContain("DSH_MED_FORMAL_INVENTORY");
+    expect(formatInstallScript([item], new Map([["a", "it's"]]), "zh")).toContain("sagemed-cli install 'it'\\''s'");
   });
 
   it("never lets upstream text reach the shell unquoted", () => {
@@ -99,7 +91,7 @@ describe("plan", () => {
     const items = hostile.map((name, index) => ({ id: `id${index}`, name, type: "skill" as const, repo: index % 2 ? "o/r$(id)" : "o/r" }));
     const ids = new Map(items.map((entry, index) => [entry.id, index % 3 ? `e'${index}$(x)` : null]));
     const quoted = "'(?:[^'\\u0000-\\u001f]|'\\\\'')*'";
-    const safeLine = new RegExp(`^(?:: ${quoted}|dsh-med install ${quoted} --profile medical)$`);
+    const safeLine = new RegExp(`^(?:: ${quoted}|sagemed-cli install ${quoted})$`);
     for (const locale of ["en", "zh"] as const) {
       for (const line of formatInstallScript(items, ids, locale).split("\n")) expect(line).toMatch(safeLine);
     }

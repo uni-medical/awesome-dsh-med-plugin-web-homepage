@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { domainGroup, toComponentDetail, toComponentSummary, toPublicCard } from "../scripts/lib/public-fields.mjs";
+import { domainGroup, marketCardToCard, toComponentDetail, toComponentSummary, toPublicCard } from "../scripts/lib/public-fields.mjs";
 import { shardOf as scriptShardOf } from "../scripts/lib/shard.mjs";
 import { DETAIL_SHARD_COUNT, shardOf } from "../src/lib/shard";
 
@@ -87,5 +87,37 @@ describe("detail sharding", () => {
       expect(shardOf(id)).toBeGreaterThanOrEqual(0);
       expect(shardOf(id)).toBeLessThan(DETAIL_SHARD_COUNT);
     }
+  });
+});
+
+describe("market user cards (integrate: integrations/shusheng-qingnang/data/market-user-cards.json)", () => {
+  const market = {
+    entryId: "cli:o/r/a-1234abcd",
+    classification: "current",
+    binding: { verified: true, source: { unitId: "install:O/R:cli:.:a", repo: "O/R" } },
+    review: { status: "ok", model: "m", valid: true, validation_errors: [] },
+    risk: card.risk,
+    function: card.function,
+    behaviour: card.behaviour,
+    quality: [{ key: "completeness", label: "文档完备", score: 3, source: "judge", notes: [], reason: "English reviewer text" }, ...card.quality],
+    medical: card.medical,
+    compatibility: card.compatibility,
+    provenance: { source: "x" },
+  };
+
+  it("converts a market card to the upstream card shape used by toPublicCard", () => {
+    const converted = marketCardToCard(market);
+    expect(converted.unit_id).toBe("install:O/R:cli:.:a");
+    expect(converted.source).toBe("O/R");
+    const result = toPublicCard(converted, undefined);
+    expect(result.risk.verdict).toBe("暂未发现风险");
+    expect(result.review).toEqual({ status: "ok", valid: true, rejectedClaims: 0 });
+    // Reviewer reasons on rated axes are not exported; only the cost axis keeps its rule reason.
+    expect(result.quality[0]).not.toHaveProperty("reason");
+  });
+
+  it("exports no footer lines", () => {
+    expect(toPublicCard(card, undefined).footer).toEqual([]);
+    expect(toPublicCard(marketCardToCard(market), undefined).footer).toEqual([]);
   });
 });

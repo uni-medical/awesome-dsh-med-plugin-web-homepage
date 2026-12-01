@@ -1,4 +1,4 @@
-// Catalogue relations and install hints from awesome-dsh-med-plugin@integrate.
+// Catalogue relations and install hints from Sage-Med-Harness@integrate.
 //
 // data/capabilities/component-relations.json keys components by entry-index id
 // (e.g. `skill:o/r/name-a39e32e8`); the catalogue uses standardized ids. Only

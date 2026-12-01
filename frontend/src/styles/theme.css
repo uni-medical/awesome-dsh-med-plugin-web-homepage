@@ -1,35 +1,46 @@
-/* Existing color fallbacks retain the exact dark finish. Only the daylight
-   theme supplies these shared roles; no content, geometry, or motion changes. */
+/* Brand colour: primary buttons and selected states use the logo green
+   (#1F4537 light, #285143 dark); links and emphasis stay neutral. */
+html[data-theme="dark"] {
+  --theme-action-bg: #285143;
+  --theme-on-accent: #fff;
+  --theme-selected-bg: rgba(40, 81, 67, .55);
+  --theme-splitter-grip-border: #4f8a73;
+  --theme-focus: #6fa58e;
+  --theme-accent: #d7dde3;
+  --theme-accent-text: #d7dde3;
+}
+
+/* Daylight theme roles. */
 html[data-theme="light"] {
   --theme-page-bg: #f6f5f1;
   --theme-panel-bg: #fff;
   --theme-raised-bg: #fff;
   --theme-chrome-bg: rgba(246, 245, 241, .92);
   --theme-input-bg: #fff;
-  --theme-control-bg: #eef2ee;
-  --theme-selected-bg: #e2eee8;
-  --theme-thumbnail-bg: #e2eee8;
-  --theme-evidence-records: #eef4f1;
-  --theme-evidence-medical: #e6f0eb;
-  --theme-evidence-date: #eff1ec;
-  --theme-heading: #1d2926;
-  --theme-text: #475c54;
-  --theme-muted: #586b62;
-  --theme-accent: #397b72;
-  --theme-accent-text: #326e66;
+  --theme-control-bg: #f0f1ef;
+  --theme-selected-bg: #e3ebe7;
+  --theme-thumbnail-bg: #eceeec;
+  --theme-evidence-records: #f1f2f0;
+  --theme-evidence-medical: #eff1ef;
+  --theme-evidence-date: #f1f2f0;
+  --theme-heading: #1e2422;
+  --theme-text: #4a514e;
+  --theme-muted: #5d6461;
+  --theme-accent: #3a4541;
+  --theme-accent-text: #2f3935;
   --theme-on-accent: #fff;
-  --theme-action-bg: #397b72;
-  --theme-border: #d5dfd8;
-  --theme-focus: #397b72;
-  --theme-scrollbar: #9bb6a8;
+  --theme-action-bg: #1f4537;
+  --theme-border: #dcdedb;
+  --theme-focus: #1f4537;
+  --theme-scrollbar: #b4b8b5;
   --theme-splitter-border: transparent;
   --theme-splitter-active-border: transparent;
   --theme-splitter-bg: linear-gradient(90deg, transparent calc(50% - .5px), #d5dfd8 calc(50% - .5px), #d5dfd8 calc(50% + .5px), transparent calc(50% + .5px));
   --theme-splitter-active-bg: linear-gradient(90deg, transparent calc(50% - .5px), #85a99e calc(50% - .5px), #85a99e calc(50% + .5px), transparent calc(50% + .5px));
   --theme-splitter-shadow: none;
   --theme-splitter-grip-bg: #fff;
-  --theme-splitter-grip-border: #adc6ba;
-  --theme-splitter-dot: #397b72;
+  --theme-splitter-grip-border: #1f4537;
+  --theme-splitter-dot: #1f4537;
   --theme-splitter-tooltip-border: #d5dfd8;
   --theme-stable-bg: #e1eee7;
   --theme-stable-text: #28624c;

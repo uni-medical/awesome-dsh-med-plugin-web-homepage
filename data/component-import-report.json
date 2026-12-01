@@ -1,154 +1,80 @@
 {
   "schemaVersion": 1,
-  "frontendBaseCommit": "ea25e2eeba68d9635cb8566d8ec34236133552a4",
-  "upstreamRepository": "uni-medical/awesome-dsh-med-plugin",
+  "frontendBaseCommit": "96fa379f7a582158fb941969b5dee41a5053cf9f",
+  "upstreamRepository": "uni-medical/Sage-Med-Harness",
   "upstream": {
     "entries": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/standardization/entries.jsonl",
-      "committedAt": "2026-11-26T00:53:54-05:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
     },
     "entryIndex": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/entry-index.json",
-      "committedAt": "2026-11-26T00:53:54-05:00"
-    },
-    "cards": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/static-audit-purity-sandboxed-20261102/user-card-per-entry-evaluation-20261120/cards/cards.jsonl.gz",
-      "committedAt": "2026-11-25T08:58:14+00:00"
-    },
-    "entryTable": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/static-audit-purity-sandboxed-20261102/user-card-per-entry-evaluation-20261120/entry-table/entry-scores.tsv.gz",
-      "committedAt": "2026-11-25T08:58:14+00:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
     },
     "relations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/component-relations.json",
-      "committedAt": "2026-11-26T00:53:54-05:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
     },
     "paperPlugins": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/paper-plugin-inventory.json",
-      "committedAt": "2026-11-26T00:53:54-05:00"
-    },
-    "paperCards": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/paper-plugin-qc-20261125/cards/cards.jsonl.gz",
-      "committedAt": "2026-11-25T08:58:14+00:00"
-    },
-    "paperEntryTable": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/paper-plugin-qc-20261125/entry-table/entry-scores.tsv.gz",
-      "committedAt": "2026-11-25T08:58:14+00:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
     },
     "paperRelations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/paper-plugin-relations.json",
-      "committedAt": "2026-11-26T00:53:54-05:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
     },
     "paperModelRelations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/paper-plugin-model-relations.json",
-      "committedAt": "2026-11-26T00:53:54-05:00"
+      "committedAt": "2026-12-01T15:05:53+08:00"
+    },
+    "marketCards": {
+      "branch": "integrate",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
+      "path": "integrations/shusheng-qingnang/data/market-user-cards.json",
+      "committedAt": "2026-12-01T15:05:53+08:00"
     }
   },
   "counts": {
     "entries": 10425,
     "entryIndexRecords": 10425,
     "entriesPairedWithIndex": 10425,
-    "cards": 10432,
-    "entryTableRows": 10432,
+    "cards": 10430,
     "exported": 10859,
-    "evaluatedExported": 10506,
-    "linkedRowWithoutCard": 0,
+    "evaluatedExported": 10855,
     "skippedInvalidRepository": 0
   },
   "link": {
-    "rule": "repository (lower case) + type + component root path (case-sensitive) + name; skill root = SKILL.md directory, mcp = tool name (same-named tools narrowed by the provider's service suffix), cli = definition-file directory + name, dsh-plugin = cordis.patch.yml directory. A card is attached only when one row matches the entry and no other entry claims that row.",
-    "unique": 10074,
-    "ambiguous": 0,
-    "unmatched": 351,
-    "byType": {
-      "cli": {
-        "unique": 185,
-        "ambiguous": 0,
-        "unmatched": 0
+    "rule": "Cards come from market-user-cards.json, bound upstream to entry-index ids; an entry takes the card of its paired entry-index record.",
+    "unique": 10423,
+    "unmatched": 2,
+    "coverage": 0.9998,
+    "unmatchedEntryIds": [
+      "cli:galaxyproject/galaxy-mcp/galaxy-mcp--cli-galaxy-agent-tools-packages-galaxy-mcp-galaxyproject-galaxy-mcp-galaxy-mcp",
+      "cli:tiangzlab/omicsclaw/oc--cli-.-oc"
+    ],
+    "upstreamUnresolved": [
+      {
+        "entryId": "cli:galaxyproject/galaxy-mcp/galaxy-mcp-f630df19",
+        "classification": "ambiguous",
+        "reason": "component_entryfile_root_conflicts_install_target_root"
       },
-      "dsh-plugin": {
-        "unique": 8,
-        "ambiguous": 0,
-        "unmatched": 0
-      },
-      "mcp": {
-        "unique": 3959,
-        "ambiguous": 0,
-        "unmatched": 164
-      },
-      "skill": {
-        "unique": 5922,
-        "ambiguous": 0,
-        "unmatched": 187
+      {
+        "entryId": "cli:tiangzlab/omicsclaw/oc-022e629d",
+        "classification": "ambiguous",
+        "reason": "component_entryfile_root_conflicts_install_target_root"
       }
-    },
-    "coverage": 0.9663,
-    "evaluationRowsWithoutEntry": {
-      "mcp-tool": 171,
-      "skill": 187
-    },
-    "ambiguousEntryIds": [],
-    "unmatchedEntrySamples": [
-      "mcp:nickzren/monarch-mcp/autocomplete",
-      "mcp:nickzren/monarch-mcp/compare_termsets",
-      "mcp:nickzren/monarch-mcp/find_similar_terms",
-      "mcp:nickzren/monarch-mcp/get_associations",
-      "mcp:nickzren/monarch-mcp/get_associations_advanced",
-      "mcp:nickzren/monarch-mcp/get_chemical_disease_associations",
-      "mcp:nickzren/monarch-mcp/get_chemical_info",
-      "mcp:nickzren/monarch-mcp/get_chemical_pathway_associations",
-      "mcp:nickzren/monarch-mcp/get_chemicals_for_disease",
-      "mcp:nickzren/monarch-mcp/get_disease_gene_associations",
-      "mcp:nickzren/monarch-mcp/get_disease_inheritance",
-      "mcp:nickzren/monarch-mcp/get_disease_phenotype_associations",
-      "mcp:nickzren/monarch-mcp/get_disease_treatments",
-      "mcp:nickzren/monarch-mcp/get_disease_variants",
-      "mcp:nickzren/monarch-mcp/get_diseases_by_gene",
-      "mcp:nickzren/monarch-mcp/get_diseases_treated_by_chemical",
-      "mcp:nickzren/monarch-mcp/get_diseases_with_phenotype",
-      "mcp:nickzren/monarch-mcp/get_entities_batch",
-      "mcp:nickzren/monarch-mcp/get_entity",
-      "mcp:nickzren/monarch-mcp/get_entity_associations_by_category",
-      "mcp:nickzren/monarch-mcp/get_gene_disease_associations",
-      "mcp:nickzren/monarch-mcp/get_gene_expression_associations",
-      "mcp:nickzren/monarch-mcp/get_gene_interactions",
-      "mcp:nickzren/monarch-mcp/get_gene_orthologs",
-      "mcp:nickzren/monarch-mcp/get_gene_pathways",
-      "mcp:nickzren/monarch-mcp/get_gene_phenotype_associations",
-      "mcp:nickzren/monarch-mcp/get_gene_variants",
-      "mcp:nickzren/monarch-mcp/get_genes_with_phenotype",
-      "mcp:nickzren/monarch-mcp/get_histopheno",
-      "mcp:nickzren/monarch-mcp/get_mappings",
-      "mcp:nickzren/monarch-mcp/get_phenotype_disease_associations",
-      "mcp:nickzren/monarch-mcp/get_phenotype_gene_associations",
-      "mcp:nickzren/monarch-mcp/get_protein_functions",
-      "mcp:nickzren/monarch-mcp/get_protein_info",
-      "mcp:nickzren/monarch-mcp/get_protein_interactions",
-      "mcp:nickzren/monarch-mcp/get_protein_locations",
-      "mcp:nickzren/monarch-mcp/get_protein_processes",
-      "mcp:nickzren/monarch-mcp/get_proteins_by_function",
-      "mcp:nickzren/monarch-mcp/get_variant_disease_associations",
-      "mcp:nickzren/monarch-mcp/get_variant_gene_associations"
     ]
   },
   "relations": {
@@ -176,12 +102,9 @@
   },
   "paperPlugins": {
     "source": "data/paper-plugin-inventory.json",
-    "cards": "security/results/v2/paper-plugin-qc-20261125/cards/cards.jsonl.gz",
-    "rule": "inventory id dsh-plugin:user/added/<suffix> = card unit id install:paper-plugin/<suffix>:dsh-plugin:. = entry-table repository paper-plugin/<suffix>; a suffix on more than one card links nothing.",
+    "cards": "data/paper-plugin-cards.archive.json",
     "entries": 432,
     "linked": 432,
-    "unmatched": 0,
-    "duplicateCards": 0,
     "byRole": {
       "contextMemory": 130,
       "evaluationFeedback": 128,
@@ -203,9 +126,9 @@
     }
   },
   "outputs": {
-    "indexBytes": 8276579,
+    "indexBytes": 8298203,
     "detailShards": 128,
-    "detailBytes": 42899026,
-    "largestShardBytes": 419786
+    "detailBytes": 41292456,
+    "largestShardBytes": 415880
   }
 }

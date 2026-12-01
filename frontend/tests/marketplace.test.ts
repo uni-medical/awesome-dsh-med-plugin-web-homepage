@@ -47,7 +47,9 @@ describe("component list filters", () => {
     expect(pick("mech=contextMemory&group=clinical")).toEqual(["m"]);
     expect(pick("group=clinical")).toEqual(["t", "m"]);
     // Old links that used the former "mechanisms" group still list mechanisms.
-    expect(pick("group=mechanisms")).toEqual(["m", "n"]);
+    expect(pick("group=mechanisms")).toEqual(["m"]);
+    // Native DSH controls never appear in the list.
+    expect(pick("")).toEqual(["t", "m"]);
   });
 
   it("can ignore one facet so its counts reflect the other filters", () => {

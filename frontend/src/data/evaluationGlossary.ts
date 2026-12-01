@@ -37,8 +37,6 @@ export const EVALUATION_GLOSSARY_EN: Record<string, string> = {
   "DSH 无法加载：说明文件开头缺少技能声明": "DSH cannot load: documentation file does not begin with a skill declaration",
   "缺少定义文件": "Missing definition file",
   "说明里要运行的脚本在仓库中找不到": "Scripts the documentation says to run are not in the repository",
-  "检测方式：自动代码扫描、AI 评审、安装测试、DSH 加载测试；结果未经人工审核，不代表安全保证。": "Methods: automated code scanning, AI review, install testing and DSH load testing; results have not been reviewed by a human and are not a security guarantee.",
-  "检测方式：自动代码扫描、AI 评审、安装测试；结果未经人工审核，不代表安全保证。": "Methods: automated code scanning, AI review and install testing; results have not been reviewed by a human and are not a security guarantee.",
   "分析流程": "Analysis workflows",
   "健康咨询与患者服务": "Health consultation and patient services",
   "开发与运维": "Development and operations",

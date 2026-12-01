@@ -58,6 +58,29 @@ function publicMedical(medical) {
   return result;
 }
 
+/**
+ * Market user cards (integrations/shusheng-qingnang/data/market-user-cards.json)
+ * are already bound to entry-index ids and carry the card body without the
+ * unit header; this returns the upstream card shape toPublicCard expects.
+ */
+export function marketCardToCard(card) {
+  const source = card.binding?.source ?? {};
+  return {
+    unit_id: String(source.unitId ?? card.entryId),
+    title: "",
+    kind: "",
+    source: String(source.repo ?? ""),
+    compatibility: card.compatibility ?? { state: "unknown", label: "", warnings: [] },
+    risk: card.risk,
+    function: card.function,
+    behaviour: card.behaviour ?? {},
+    quality: card.quality ?? [],
+    medical: card.medical ?? {},
+    footer: [],
+    review: card.review ?? { status: "unknown", valid: false },
+  };
+}
+
 /** Public subset of one evaluation card. `row` is the matching entry-scores.tsv row, if any. */
 export function toPublicCard(card, row) {
   const rejectedClaims = Number.parseInt(row?.review_rejected_claims ?? "", 10);
@@ -72,7 +95,8 @@ export function toPublicCard(card, row) {
     behaviour: Object.fromEntries(Object.entries(card.behaviour ?? {}).map(([group, labels]) => [group, strings(labels)])),
     quality: (card.quality ?? []).map(publicQuality),
     medical: publicMedical(card.medical ?? {}),
-    footer: strings(card.footer),
+    // Footer lines (method and disclaimer text) are not shown on the site.
+    footer: [],
     review: { status: card.review.status, valid: Boolean(card.review.valid), rejectedClaims: Number.isFinite(rejectedClaims) ? rejectedClaims : 0 },
   };
 }

@@ -7,13 +7,11 @@ import { PlanToggle, RiskBadge } from "./ComponentCard";
 import { CopyBlock } from "./CopyBlock";
 import { QualityRadar } from "./QualityRadar";
 import { shellQuote } from "../lib/shell";
+import { SETUP_GUIDE_URL } from "../lib/plan";
 
 type Copy = ReturnType<typeof useComponentCopy>;
 
-const SETUP_GUIDE_URL = "https://github.com/uni-medical/awesome-dsh-med-plugin/blob/integrate/README.metaharness.zh.md";
 const RELATION_PREVIEW = 8;
-/** Where the receiver keeps the copied formal-inventory directory (README.metaharness §8.5). */
-const FORMAL_INVENTORY_PLACEHOLDER = "/your/data/formal-inventory";
 
 function Panel({ title, className = "", children }: { title: string; className?: string; children: ReactNode }) {
   return <section className={`detail-panel ${className}`}><h3>{title}</h3>{children}</section>;
@@ -32,7 +30,6 @@ function InfoPanel({ detail, copy }: { detail: ComponentDetail; copy: Copy }) {
       <div className="panel-field"><span>{c.sourceCode}</span><p><a href={detail.sourceUrl} target="_blank" rel="noopener noreferrer">{detail.sourceName || detail.repo} ↗</a></p></div>
     </> : <div className="panel-field"><span>{c.source}</span><p><a href={detail.repositoryUrl} target="_blank" rel="noopener noreferrer">{detail.repo} ↗</a></p></div>}
     <Chips values={detail.tags}/>
-    {c.upstreamEnglish && !detail.paper && <p className="panel-note">{c.upstreamEnglish}</p>}
   </Panel>;
 }
 
@@ -42,13 +39,13 @@ function InstallPanel({ detail, copy }: { detail: ComponentDetail; copy: Copy })
   const requirementLabels: Record<string, string> = { configuration: c.requiresConfiguration, runtime: c.requiresRuntime, resource: c.requiresResource };
   return <Panel title={c.install} className="install-panel">
     {install ? <>
-      {install.formalInventory && <p className="panel-note">{c.formalInstallNote}</p>}
-      <CopyBlock label={c.install} text={`${install.formalInventory ? `export DSH_MED_FORMAL_INVENTORY=${shellQuote(FORMAL_INVENTORY_PLACEHOLDER)}\n` : ""}dsh-med inspect ${shellQuote(install.entryId)}\ndsh-med install ${shellQuote(install.entryId)} --profile medical`}/>
+      <p className="install-step">{c.installStepCli} <a href={SETUP_GUIDE_URL} target="_blank" rel="noopener noreferrer">{c.installGuide} ↗</a></p>
+      <CopyBlock label={c.installStepCli} text="npm install -g sagemed-cli"/>
+      <p className="install-step">{c.installStepRun}</p>
+      <CopyBlock label={c.install} text={`sagemed-cli inspect ${shellQuote(install.entryId)}\nsagemed-cli install ${shellQuote(install.entryId)}`}/>
       <div className="panel-field"><span>{c.entryId}</span><CopyBlock label={c.entryId} text={install.entryId} inline/></div>
       {install.installability !== "ready" && <p className="panel-warning">{c.installNotReady}</p>}
-      {install.trust === "candidate" && <p className="panel-warning">{c.installCandidate}</p>}
       {install.requires.length > 0 && <ul className="panel-lines">{install.requires.map(kind => <li key={kind}>{requirementLabels[kind] ?? kind}</li>)}</ul>}
-      <p className="panel-note">{c.installNote} <a href={SETUP_GUIDE_URL} target="_blank" rel="noopener noreferrer">{c.installGuide} ↗</a></p>
     </> : <p className="panel-note">{detail.native ? c.nativeInstall : c.installUnavailable}</p>}
     {!install?.formalInventory && <div className="panel-field"><span>{c.source}</span><CopyBlock label={c.source} text={`git clone ${shellQuote(`${detail.repositoryUrl}.git`)}`} inline/></div>}
   </Panel>;
@@ -63,7 +60,6 @@ function RiskPanel({ card, copy }: { card: EvaluationCard; copy: Copy }) {
     {card.risk.threats.length > 0 && <div className="panel-field"><span>{c.threats}</span><Chips values={card.risk.threats.map(threat => threat.subLabels.length ? `${e(threat.type)}: ${threat.subLabels.map(e).join(", ")}` : e(threat.type))}/></div>}
     <div className="panel-field"><span>{c.compatibility}</span><p>{e(card.compatibility.label)}</p></div>
     {card.compatibility.warnings.length > 0 && <ul className="panel-lines">{card.compatibility.warnings.map(line => <li key={line}>{e(line)}</li>)}</ul>}
-    <p className="panel-note">{c.disclaimer}</p>
   </Panel>;
 }
 
@@ -118,7 +114,6 @@ function RelationsPanel({ relations, byId, onOpen, copy }: { relations: Componen
       </li>;
     })}</ul>
     {relations.length > RELATION_PREVIEW && <button type="button" className="text-button" onClick={() => setExpanded(value => !value)}>{expanded ? "−" : `+ ${relations.length - RELATION_PREVIEW} ${c.relationsMore}`}</button>}
-    <p className="panel-note">{c.relationsSource}</p>
   </Panel>;
 }
 
@@ -158,7 +153,6 @@ function MedicalPanel({ detail, card, copy }: { detail: ComponentDetail; card: E
         <h4>{e(group)}</h4>
         {items.map(item => <div className="medical-item" key={`${item.code}-${item.text}`}><p lang="zh-CN">{item.text}</p><small>{item.code} · {e(item.label)}{item.evidence.length ? ` · ${item.evidence.join(", ")}` : ""}</small></div>)}
       </div>)}
-      {c.originalChinese && Object.keys(medical.groups).length > 0 && <p className="panel-note">{c.originalChinese}</p>}
       {medical.audience && <p className="panel-sub">{c.audience}: {e(medical.audience)}{medical.expertReview ? ` · ${c.expertReview}` : ""}</p>}
       {medical.authorStatements.length > 0 && <div className="panel-field"><span>{c.authorStatements}</span>{medical.authorStatements.map(item => <p key={item.text}>{item.text}</p>)}</div>}
     </>}
@@ -178,7 +172,7 @@ function NoEvaluationPanel({ detail, c }: { detail: ComponentDetail; c: Copy["c"
 /** Order follows what a visitor needs: what it is and how to install it, then whether it is safe and fit, then the details. */
 function DetailBody({ detail, byId, onOpen, copy }: { detail: ComponentDetail; byId: Map<string, ComponentSummary>; onOpen: (id: string) => void; copy: Copy }) {
   const card = detail.evaluation;
-  const { c, e } = copy;
+  const { c } = copy;
   return <div className="detail-grid">
     <InfoPanel detail={detail} copy={copy}/>
     <InstallPanel detail={detail} copy={copy}/>
@@ -187,7 +181,6 @@ function DetailBody({ detail, byId, onOpen, copy }: { detail: ComponentDetail; b
     {card && <QualityPanel card={card} copy={copy}/>}
     {detail.relations.length > 0 && <RelationsPanel relations={detail.relations} byId={byId} onOpen={onOpen} copy={copy}/>}
     <MedicalPanel detail={detail} card={card} copy={copy}/>
-    {card && <div className="detail-footer">{card.footer.map(line => <p key={line}>{e(line)}</p>)}{card.review.rejectedClaims > 0 && <p>{card.review.rejectedClaims} {c.rejectedClaims}</p>}</div>}
   </div>;
 }
 

@@ -2,7 +2,7 @@
 // Builds the static component catalogue from pinned upstream commits.
 //
 //   npm run data:import                       # clone/fetch into ~/.cache and import
-//   npm run data:import -- --source <git dir>  # use an existing clone of awesome-dsh-med-plugin
+//   npm run data:import -- --source <git dir>  # use an existing clone of Sage-Med-Harness
 //
 // Inputs and commits are pinned in ../data/upstream-lock.json. Outputs:
 //   public/data/components/index.json         list/search records (fetched at runtime)
@@ -21,12 +21,12 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
-import { linkEntriesToRows, pairIndexRecords, entryRepository } from "./lib/link-cards.mjs";
-import { toComponentDetail, toComponentSummary, toPublicCard } from "./lib/public-fields.mjs";
+import { pairIndexRecords, entryRepository } from "./lib/link-cards.mjs";
+import { marketCardToCard, toComponentDetail, toComponentSummary, toPublicCard } from "./lib/public-fields.mjs";
 import { shardOf } from "./lib/shard.mjs";
 import { RELATION_TYPES, compactEdges, indexToCatalogueIds, installHint, relationsByComponent, requirementsIndex } from "./lib/relations.mjs";
 import { collectVocabulary } from "./lib/vocabulary.mjs";
-import { MECHANISM_ROLES, linkPaperCards, nativeMechanismRecords, paperRelationEdges, toPaperPluginDetail, toPaperPluginSummary } from "./lib/paper-plugins.mjs";
+import { MECHANISM_ROLES, nativeMechanismRecords, paperRelationEdges, toPaperPluginDetail, toPaperPluginSummary } from "./lib/paper-plugins.mjs";
 
 const SHARD_COUNT = 128;
 /** Repositories are rendered as links and copied into `git clone`; anything else is dropped. */
@@ -66,12 +66,6 @@ function readSource(dir, source) {
 
 const jsonLines = (text) => text.split("\n").filter(line => line.trim()).map(line => JSON.parse(line));
 
-function parseTsv(text) {
-  const [header, ...lines] = text.split("\n").filter(line => line.length);
-  const columns = header.split("\t");
-  return lines.map(line => Object.fromEntries(line.split("\t").map((value, index) => [columns[index], value])));
-}
-
 function writeJson(path, value) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(value)}\n`);
@@ -88,20 +82,20 @@ function main() {
   const dir = prepareSource();
   const entries = jsonLines(readSource(dir, lock.sources.entries));
   const indexRecords = JSON.parse(readSource(dir, lock.sources.entryIndex)).entries;
-  const cards = jsonLines(readSource(dir, lock.sources.cards));
-  const rows = parseTsv(readSource(dir, lock.sources.entryTable));
+  // Audit cards already bound to entry-index ids upstream.
+  const cards = JSON.parse(readSource(dir, lock.sources.marketCards)).entries;
   const relationSource = JSON.parse(readSource(dir, lock.sources.relations));
   const paperEntries = JSON.parse(readSource(dir, lock.sources.paperPlugins)).entries;
-  const paperCards = jsonLines(readSource(dir, lock.sources.paperCards));
-  const paperRows = parseTsv(readSource(dir, lock.sources.paperEntryTable));
+  // Paper plugin cards are not in the rewritten upstream; their public fields are archived in this repository.
+  const paperCardArchive = JSON.parse(readFileSync(join(repoRoot, lock.archives.paperCards.path), "utf8"));
   const paperRelationSource = JSON.parse(readSource(dir, lock.sources.paperRelations));
   const paperModelRelations = JSON.parse(readSource(dir, lock.sources.paperModelRelations)).graph?.relations ?? [];
   const commitDate = (commit) => git(dir, ["show", "-s", "--format=%cI", commit]).trim();
 
-  const cardsByUnit = new Map(cards.map(card => [card.unit_id, card]));
-  if (cardsByUnit.size !== cards.length) throw new Error("duplicate card unit_id values");
+  const cardsByIndexId = new Map(cards.map(card => [card.entryId, card]));
+  if (cardsByIndexId.size !== cards.length) throw new Error("duplicate card entryId values");
   const records = pairIndexRecords(entries, indexRecords);
-  const { links, status, stats } = linkEntriesToRows(entries, records, rows);
+  const status = new Map(entries.map(entry => [entry.id, cardsByIndexId.has(records.get(entry.id)?.id) ? "unique" : "unmatched"]));
   // Native DSH mechanisms that paper plugins may replace join the catalogue, so replacements can be drawn.
   const paperRoles = new Map(paperEntries.map(entry => [entry.id, entry.details?.harness?.role]));
   const natives = nativeMechanismRecords(paperRelationSource.nativeTargets ?? [], paperRelationSource.relations ?? [], paperRoles);
@@ -119,14 +113,11 @@ function main() {
   // Prototype-free objects: an upstream id such as "__proto__" must stay an ordinary key.
   const shards = Array.from({ length: SHARD_COUNT }, () => Object.create(null));
   const invalidRepository = [];
-  let missingCard = 0;
   for (const entry of [...entries].sort((a, b) => a.id.localeCompare(b.id))) {
-    const row = links.get(entry.id);
-    const card = row ? cardsByUnit.get(row.card_unit_id) : undefined;
-    if (row && !card) missingCard += 1;
-    const publicCard = card ? toPublicCard(card, row) : null;
+    const card = cardsByIndexId.get(records.get(entry.id)?.id);
+    const publicCard = card ? toPublicCard(marketCardToCard(card), undefined) : null;
     if (publicCard) publicCards.push(publicCard);
-    const repo = row?.repository || entryRepository(entry, records.get(entry.id));
+    const repo = entryRepository(entry, records.get(entry.id));
     if (!REPO_PATH.test(repo)) { invalidRepository.push(entry.id); continue; }
     summaries.push(toComponentSummary(entry, repo, publicCard));
     const detail = toComponentDetail(entry, records.get(entry.id), repo, publicCard, status.get(entry.id));
@@ -137,11 +128,11 @@ function main() {
   const entryIds = new Set(entries.map(entry => entry.id));
   const collisions = paperEntries.filter(entry => entryIds.has(entry.id)).map(entry => entry.id);
   if (collisions.length) throw new Error(`paper plugin ids collide with catalogue ids: ${collisions.slice(0, 5).join(", ")}`);
-  const { links: paperLinks, stats: paperStats } = linkPaperCards(paperEntries, paperCards, paperRows);
+  const paperStats = { entries: paperEntries.length, linked: paperEntries.filter(entry => paperCardArchive.cards[entry.id]).length };
   const paperUpstream = { repository: lock.repository, commit: lock.sources.paperPlugins.commit };
   for (const entry of [...paperEntries].sort((a, b) => a.id.localeCompare(b.id))) {
-    const link = paperLinks.get(entry.id);
-    const publicCard = link ? toPublicCard(link.card, link.row) : null;
+    const archived = paperCardArchive.cards[entry.id];
+    const publicCard = archived ? { ...archived, footer: [] } : null;
     if (publicCard) publicCards.push(publicCard);
     summaries.push(toPaperPluginSummary(entry, lock.repository, publicCard));
     shards[shardOf(entry.id, SHARD_COUNT)][entry.id] = { ...toPaperPluginDetail(entry, paperUpstream, publicCard), relations: relationsById.get(entry.id) ?? [] };
@@ -170,9 +161,10 @@ function main() {
   const evaluated = summaries.filter(item => item.risk !== null);
   const summary = {
     schemaVersion: "2",
-    total: summaries.length,
+    // Components as the paper counts them; native DSH controls are capability-map nodes only.
+    total: summaries.filter(item => !item.native).length,
     evaluated: evaluated.length,
-    byType: count(summaries.map(item => item.type)),
+    byType: count(summaries.filter(item => !item.native).map(item => item.type)),
     byGroup: count(summaries.map(item => item.group)),
     byRisk: count(evaluated.map(item => item.risk)),
     byMechanism: count(summaries.filter(item => item.mechanism && !item.native).map(item => item.mechanism)),
@@ -187,8 +179,6 @@ function main() {
   };
   writeJson(join(frontendDir, "src/data/componentSummary.json"), summary);
 
-  const linkedRows = new Set([...links.values()].map(row => row.stable_id));
-  const unmatchedRows = rows.filter(row => !linkedRows.has(row.stable_id));
   const idsWith = (outcome) => entries.filter(entry => status.get(entry.id) === outcome).map(entry => entry.id);
   const frontendCommit = execFileSync("git", ["-C", repoRoot, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const report = {
@@ -201,19 +191,17 @@ function main() {
       entryIndexRecords: indexRecords.length,
       entriesPairedWithIndex: records.size,
       cards: cards.length,
-      entryTableRows: rows.length,
       exported: summaries.length,
       evaluatedExported: evaluated.length,
-      linkedRowWithoutCard: missingCard,
       skippedInvalidRepository: invalidRepository.length,
     },
     link: {
-      rule: "repository (lower case) + type + component root path (case-sensitive) + name; skill root = SKILL.md directory, mcp = tool name (same-named tools narrowed by the provider's service suffix), cli = definition-file directory + name, dsh-plugin = cordis.patch.yml directory. A card is attached only when one row matches the entry and no other entry claims that row.",
-      ...stats,
-      coverage: Number((stats.unique / entries.length).toFixed(4)),
-      evaluationRowsWithoutEntry: count(unmatchedRows.map(row => row.type)),
-      ambiguousEntryIds: idsWith("ambiguous"),
-      unmatchedEntrySamples: idsWith("unmatched").slice(0, 40),
+      rule: "Cards come from market-user-cards.json, bound upstream to entry-index ids; an entry takes the card of its paired entry-index record.",
+      unique: idsWith("unique").length,
+      unmatched: idsWith("unmatched").length,
+      coverage: Number((idsWith("unique").length / entries.length).toFixed(4)),
+      unmatchedEntryIds: idsWith("unmatched"),
+      upstreamUnresolved: JSON.parse(readSource(dir, lock.sources.marketCards)).unresolved ?? [],
     },
     relations: {
       source: lock.sources.relations.path,
@@ -226,8 +214,7 @@ function main() {
     },
     paperPlugins: {
       source: lock.sources.paperPlugins.path,
-      cards: lock.sources.paperCards.path,
-      rule: "inventory id dsh-plugin:user/added/<suffix> = card unit id install:paper-plugin/<suffix>:dsh-plugin:. = entry-table repository paper-plugin/<suffix>; a suffix on more than one card links nothing.",
+      cards: lock.archives.paperCards.path,
       ...paperStats,
       byRole: count(paperEntries.map(entry => (MECHANISM_ROLES.includes(entry.details?.harness?.role) ? entry.details.harness.role : "unknown"))),
       papers: new Set(paperEntries.map(entry => entry.source?.label).filter(Boolean)).size,
@@ -245,8 +232,8 @@ function main() {
   writeJson(join(repoRoot, "data/component-import-report.json"), report);
   writeFileSync(join(repoRoot, "data/component-import-report.json"), `${JSON.stringify(report, null, 2)}\n`);
 
-  console.log(`entries ${entries.length} · cards ${cards.length} · linked ${stats.unique} (${(report.link.coverage * 100).toFixed(1)}%) · ambiguous ${stats.ambiguous} · unmatched ${stats.unmatched}`);
-  console.log(`paper plugins ${paperEntries.length} · cards ${paperCards.length} · linked ${paperStats.linked} · duplicate cards ${paperStats.duplicateCards}`);
+  console.log(`entries ${entries.length} · cards ${cards.length} · with card ${report.link.unique} (${(report.link.coverage * 100).toFixed(1)}%) · without ${report.link.unmatched}`);
+  console.log(`paper plugins ${paperEntries.length} · archived cards ${paperStats.linked}`);
   console.log(`relations ${edges.length} edges across ${relationsById.size} components`);
   console.log(`index ${(indexBytes / 1e6).toFixed(2)} MB · details ${(detailBytes / 1e6).toFixed(2)} MB in ${SHARD_COUNT} shards (largest ${(largestShard / 1e3).toFixed(0)} KB)`);
 }
