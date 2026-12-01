@@ -20,7 +20,7 @@ describe("community page", () => {
   });
 
   it("links every contribution route to an issue template that exists in the site repository", () => {
-    expect(SITE_REPOSITORY).toBe("uni-medical/sage-med-harness");
+    expect(SITE_REPOSITORY).toBe("uni-medical/sage-med-harness-homepage");
     for (const way of CONTRIBUTION_WAYS) {
       if (!way.template) continue;
       expect(existsSync(resolve(templateDir, way.template))).toBe(true);

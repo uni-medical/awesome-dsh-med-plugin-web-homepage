@@ -6,7 +6,7 @@ import { MECHANISM_LABELS, TYPE_LABELS } from "../lib/componentCopy";
 import { getLandingEvidence, landingCopy } from "../lib/landing";
 import { useUiLanguage } from "../state/useUiLanguage";
 
-const repositoryUrl = "https://github.com/uni-medical/sage-med-harness";
+const repositoryUrl = "https://github.com/uni-medical/sage-med-harness-homepage";
 const evidence = getLandingEvidence(summary);
 
 export function LandingHeader() {
