@@ -2,7 +2,7 @@
 // Authors, affiliation and the corresponding author's address are as printed in the paper.
 
 /** Public repository of this site; the upstream catalogue repository is private, so contributions start here. */
-export const SITE_REPOSITORY = "uni-medical/sage-med-harness";
+export const SITE_REPOSITORY = "uni-medical/sage-med-harness-homepage";
 export const CONTACT_EMAIL = "huangziyan@pjlab.org.cn";
 
 export const issueUrl = (template: string) => `https://github.com/${SITE_REPOSITORY}/issues/new?template=${template}`;
