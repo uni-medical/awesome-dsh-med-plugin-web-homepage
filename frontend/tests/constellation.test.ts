@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arcBetween, buildConstellation, fibonacciSphere, project, rotate } from "../src/lib/constellation";
+import { arcBetween, buildConstellation, cycle, fibonacciSphere, project, rotate } from "../src/lib/constellation";
 
 const length = (p: { x: number; y: number; z: number }) => Math.hypot(p.x, p.y, p.z);
 
@@ -45,6 +45,16 @@ describe("component constellation geometry", () => {
       expect(new Set(hub.links).size).toBe(5);
       expect(hub.links).not.toContain(hub.index);
     }
+  });
+});
+
+describe("animation cycle", () => {
+  it("stays in [0, 1) for negative and positive times", () => {
+    for (const value of [-0.004, -1.25, 0, 0.5, 3.75]) {
+      expect(cycle(value)).toBeGreaterThanOrEqual(0);
+      expect(cycle(value)).toBeLessThan(1);
+    }
+    expect(cycle(-0.25)).toBeCloseTo(0.75);
   });
 });
 

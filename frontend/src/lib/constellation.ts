@@ -58,6 +58,11 @@ export function arcBetween(a: Vec3, b: Vec3, steps: number, lift: number): Vec3[
 
 const distance = (a: Vec3, b: Vec3) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2;
 
+/** Fractional position in [0, 1), also for negative input (frame times can start slightly below zero). */
+export function cycle(value: number): number {
+  return ((value % 1) + 1) % 1;
+}
+
 /** Small deterministic generator, so the picture is the same on every visit. */
 function random(seed: number) {
   let state = seed >>> 0;
