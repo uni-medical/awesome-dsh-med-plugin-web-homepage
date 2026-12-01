@@ -86,7 +86,7 @@ export const communityCopy: Record<"en" | "zh", {
   zh: {
     eyebrow: "社区",
     title: "和我们一起共建生态",
-    intro: "书生·青囊靠大家一起完善：开源项目里的组件、论文中的运行控制，以及使用者提出的修正。",
+    intro: "Sage-Med-Harness 靠大家一起完善：开源项目里的组件、论文中的运行控制，以及使用者提出的修正。",
     contributeTitle: "如何参与贡献",
     ways: {
       component: {

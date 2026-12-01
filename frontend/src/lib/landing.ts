@@ -33,7 +33,7 @@ export const landingCopy = {
     browse: "Explore the component ecosystem", explore: "Explore the research path",
   },
   zh: {
-    eyebrow: "上海人工智能实验室 · 通用医学 AI", title: "书生·青囊", titleAccent: "以协同演化的组件生态规模化构建医学智能体",
+    eyebrow: "上海人工智能实验室 · 通用医学 AI", title: "Sage-Med-Harness", titleAccent: "以协同演化的组件生态规模化构建医学智能体",
     description: "一个开放框架：把统一组件生态与协同演化 Harness 组装器结合起来，按需构建医学智能体。生态把一万多个医学组件统一成标准格式，逐个审计可运行性与安全性，并用关系图连接依赖、兼容和替代关系。在这里检索组件、查看审计卡，为你的智能体规划组件。",
     browse: "浏览组件生态", explore: "探索医学研究路径",
   },
@@ -66,7 +66,7 @@ export const metaHarnessCopy = {
   },
   zh: {
     eyebrow: "协同演化 META-HARNESS",
-    title: "书生·青囊如何构建医学智能体",
+    title: "Sage-Med-Harness 如何构建医学智能体",
     formula: [
       { term: "医学智能体", note: "" },
       { term: "大模型", note: "理解、推理与工具调用" },
