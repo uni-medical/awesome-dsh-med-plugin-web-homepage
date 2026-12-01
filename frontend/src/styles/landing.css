@@ -183,3 +183,15 @@ html[data-theme="light"] .landing-page .meta-formula { --formula-agent: linear-g
 html[data-motion="reduced"] .landing-page .meta-term.is-components b { animation: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) .landing-page .meta-term.is-components b { animation: none; } }
 @media (max-width: 520px) { .landing-page .meta-term { padding: 14px 18px; } .landing-page .meta-operator { padding-left: 22px; } }
+
+/* Faster entrance: everything is in place within about half a second. */
+.landing-page .landing-header { animation-duration: .35s; }
+.landing-hero-copy > .landing-eyebrow { animation-duration: .4s; animation-delay: 0s; }
+.landing-page .landing-hero h1 { animation-duration: .45s; animation-delay: .04s; }
+.landing-hero-copy > p { animation-duration: .45s; animation-delay: .08s; }
+.landing-actions { animation-duration: .45s; animation-delay: .1s; }
+.landing-explore { animation-duration: .45s; animation-delay: .12s; }
+.component-constellation { animation-duration: .5s; animation-delay: .05s; }
+
+/* The Meta-Harness heading is centred, with its eyebrow above it. */
+.meta-harness .landing-section-heading { flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
