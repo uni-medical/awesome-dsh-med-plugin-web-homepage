@@ -3,7 +3,11 @@
 // pre-filled issue, so it works without issue templates in that repository.
 
 export const UPSTREAM_REPOSITORY = "uni-medical/Sage-Med-Harness";
-export const CONTACT_EMAIL = "huangziyan@pjlab.org.cn";
+/** People to contact: the co-first author who maintains the project, then the project lead. */
+export const CONTACTS: readonly { name: string; email: string; role: { en: string; zh: string } }[] = [
+  { name: "Jiashi Lin", email: "linjiashi01@outlook.com", role: { en: "Co-first author", zh: "共同第一作者" } },
+  { name: "Ziyan Huang", email: "huangziyan@pjlab.org.cn", role: { en: "Project lead", zh: "项目负责人" } },
+];
 
 export const ISSUES_URL = `https://github.com/${UPSTREAM_REPOSITORY}/issues`;
 export const PULLS_URL = `https://github.com/${UPSTREAM_REPOSITORY}/pulls`;
@@ -25,7 +29,7 @@ export const communityCopy: Record<"en" | "zh", {
   ways: Record<ContributionKey, Way>;
   pullRequests: string;
   thanksTitle: string; thanks: string[];
-  contactTitle: string; contactEmailLabel: string; contactEmail: string; contactIssues: string; contactIssuesText: string;
+  contactTitle: string; contactEmail: string; contactIssues: string; contactIssuesText: string;
 }> = {
   en: {
     eyebrow: "COMMUNITY",
@@ -77,8 +81,7 @@ export const communityCopy: Record<"en" | "zh", {
       "Everyone who submits components, reports problems and improves the audit cards.",
     ],
     contactTitle: "Contact",
-    contactEmailLabel: "Email",
-    contactEmail: "For collaboration and research questions.",
+    contactEmail: "For collaboration and research questions, write to:",
     contactIssues: "GitHub issues",
     contactIssuesText: "For questions about components, audit cards or this site, so others can follow the answer.",
   },
@@ -132,8 +135,7 @@ export const communityCopy: Record<"en" | "zh", {
       "感谢每一位提交组件、反馈问题、改进审计卡的贡献者。",
     ],
     contactTitle: "联系我们",
-    contactEmailLabel: "邮箱",
-    contactEmail: "合作与研究相关的问题。",
+    contactEmail: "合作与研究相关的问题，请联系：",
     contactIssues: "GitHub Issues",
     contactIssuesText: "关于组件、审计卡或本网站的问题，方便其他人一起看到回复。",
   },

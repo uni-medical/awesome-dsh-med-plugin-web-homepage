@@ -24,6 +24,7 @@ describe("composer carousel", () => {
       expect(frame.image).toMatch(/\.jpg$/);
     }
     expect(Object.keys(journeyCopy.zh).sort()).toEqual(Object.keys(journeyCopy.en).sort());
+    expect(JOURNEY_FRAMES[3].zh.title).toBe("生态沉淀与复用");
   });
 
   it("keeps the English copy free of Chinese", () => {

@@ -26,7 +26,7 @@ export const JOURNEY_FRAMES: readonly { index: string; image: string; en: FrameT
     index: "04",
     image: "market.jpg",
     en: { keyword: "CONSOLIDATE", title: "Ecosystem consolidation and reuse", text: "Verified agents are archived as version-pinned, model-agnostic specifications for direct reuse or warm start, and validated pairings and quarantined revisions update the relation graph." },
-    zh: { keyword: "回存", title: "回存生态与复用", text: "验证通过的智能体存为固定版本、与模型无关的规格，可直接复用或作为起点；验证过的组合与被隔离的版本同步更新到关系图。" },
+    zh: { keyword: "沉淀", title: "生态沉淀与复用", text: "验证通过的智能体沉淀为固定版本、与模型无关的规格，可直接复用或作为起点；验证过的组合与被隔离的版本同步更新到关系图。" },
   },
 ];
 
