@@ -34,7 +34,6 @@ export const journeyCopy = {
   en: {
     eyebrow: "CO-EVOLVING HARNESS COMPOSER",
     title: "How each medical agent is built and improved.",
-    hint: "Four stages from the paper. Swipe or use the arrows to browse.",
     stageLabel: "Composer stages; use the left and right arrow keys",
     previous: "Previous stage",
     next: "Next stage",
@@ -46,7 +45,6 @@ export const journeyCopy = {
   zh: {
     eyebrow: "协同演化 Harness 组装器",
     title: "每个医学智能体如何被构建和改进。",
-    hint: "论文中的四个阶段，左右滑动或点击箭头浏览。",
     stageLabel: "组装器阶段；使用左右方向键",
     previous: "上一个阶段",
     next: "下一个阶段",

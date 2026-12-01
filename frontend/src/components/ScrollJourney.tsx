@@ -40,7 +40,6 @@ export function ScrollJourney({ language }: { language: "en" | "zh" }) {
         <div className="journey-heading">
           <span className="eyebrow">{copy.eyebrow}</span>
           <h2 id="journey-title">{copy.title}</h2>
-          <p>{copy.hint}</p>
         </div>
         <div className="journey-stage" tabIndex={0}
           aria-label={copy.stageLabel}
