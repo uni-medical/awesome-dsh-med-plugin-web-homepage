@@ -191,7 +191,7 @@ const zh: Record<TranslationKey, string> = {
   "theme.dark": "深色",
   "theme.light": "白天",
   "nav.navigation": "工作台导航",
-  "nav.brandHome": "书生·青囊首页",
+  "nav.brandHome": "Sage-Med-Harness 首页",
   "nav.home": "首页",
   "nav.marketplace": "组件生态",
   "nav.graph": "能力星图",

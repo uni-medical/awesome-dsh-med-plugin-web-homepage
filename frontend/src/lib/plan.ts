@@ -45,7 +45,7 @@ export const SETUP_GUIDE_URL = "https://github.com/uni-medical/Sage-Med-Harness/
 
 const SCRIPT_COPY = {
   en: { header: (count: number) => `Plan: ${count} components (Sage-Med-Harness)`, setup: `Install sagemed-cli first (Node.js 24.9+): npm install -g sagemed-cli · ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}: no upstream install entry; get it from https://github.com/${repo}` },
-  zh: { header: (count: number) => `方案：${count} 个组件（书生·青囊）`, setup: `先安装 sagemed-cli（需要 Node.js 24.9+）：npm install -g sagemed-cli · ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}：上游没有安装条目，请从来源仓库获取 https://github.com/${repo}` },
+  zh: { header: (count: number) => `方案：${count} 个组件（Sage-Med-Harness）`, setup: `先安装 sagemed-cli（需要 Node.js 24.9+）：npm install -g sagemed-cli · ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}：上游没有安装条目，请从来源仓库获取 https://github.com/${repo}` },
 };
 
 /**
