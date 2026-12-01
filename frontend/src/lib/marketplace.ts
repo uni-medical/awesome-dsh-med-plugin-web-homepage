@@ -54,6 +54,8 @@ export function filterComponents(indexed: readonly IndexedComponent[], params: U
   const [mechanism] = read("mech");
   const [layer] = read("layer");
   const matches = indexed.filter(({ item, text }) => {
+    // Native DSH controls are capability-map nodes, not catalogue components.
+    if (item.native) return false;
     if (group === LEGACY_MECHANISM_GROUP ? !item.mechanism : group && item.group !== group) return false;
     if (layer === CAPABILITY_LAYER && (item.mechanism || item.native)) return false;
     if (types.size && !types.has(item.type)) return false;

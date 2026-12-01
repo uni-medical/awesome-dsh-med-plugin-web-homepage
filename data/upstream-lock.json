@@ -1,57 +1,48 @@
 {
   "schemaVersion": 1,
-  "repository": "uni-medical/awesome-dsh-med-plugin",
-  "cloneUrl": "git@github.com:uni-medical/awesome-dsh-med-plugin.git",
+  "repository": "uni-medical/Sage-Med-Harness",
+  "cloneUrl": "git@github.com:uni-medical/Sage-Med-Harness.git",
   "sources": {
     "entries": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/standardization/entries.jsonl"
     },
     "entryIndex": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/entry-index.json"
-    },
-    "cards": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/static-audit-purity-sandboxed-20261102/user-card-per-entry-evaluation-20261120/cards/cards.jsonl.gz"
-    },
-    "entryTable": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/static-audit-purity-sandboxed-20261102/user-card-per-entry-evaluation-20261120/entry-table/entry-scores.tsv.gz"
     },
     "relations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/component-relations.json"
     },
     "paperPlugins": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/paper-plugin-inventory.json"
-    },
-    "paperCards": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/paper-plugin-qc-20261125/cards/cards.jsonl.gz"
-    },
-    "paperEntryTable": {
-      "branch": "user-card-taxonomy-20261112",
-      "commit": "cf9572b2b63e7a6efd76bcedb3dd633af8253eb6",
-      "path": "security/results/v2/paper-plugin-qc-20261125/entry-table/entry-scores.tsv.gz"
     },
     "paperRelations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/paper-plugin-relations.json"
     },
     "paperModelRelations": {
       "branch": "integrate",
-      "commit": "91cd5d033d215a40e8f1c55c751a6b67bc1a3f39",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
       "path": "data/capabilities/paper-plugin-model-relations.json"
+    },
+    "marketCards": {
+      "branch": "integrate",
+      "commit": "fb62c95b559e97ad5f830847fbcacaab16c47a31",
+      "path": "integrations/shusheng-qingnang/data/market-user-cards.json"
+    }
+  },
+  "archives": {
+    "paperCards": {
+      "path": "data/paper-plugin-cards.archive.json",
+      "note": "Public fields of the 432 paper plugin audit cards; the source branch is not in the rewritten upstream repository."
     }
   }
 }

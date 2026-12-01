@@ -171,6 +171,7 @@ export function paperRelationEdges(relations, indexToCatalogue, catalogueIds) {
   return catalogueRelations(relations, ids);
 }
 
+const nativeDescription = (name) => `${name}: a runtime control built into DSH at a pinned revision. Paper runtime control plugins can replace it under the conditions in its relations.`;
 const NATIVE_ID = /^dsh-plugin:([\w.-]+)\/([\w.-]+)\/[\w.-]+$/;
 const REVISION = /^[0-9a-f]{7,40}$/;
 
@@ -193,14 +194,14 @@ export function nativeMechanismRecords(nativeTargets, relations, rolesById) {
     const name = String(target.name ?? target.id);
     const revision = REVISION.test(String(target.revision ?? "")) ? target.revision : null;
     const summary = {
-      id: target.id, name, type: "dsh-plugin", repo, description: "", tags: ["agent mechanism", "native"],
+      id: target.id, name, type: "dsh-plugin", repo, description: nativeDescription(name), tags: ["agent mechanism", "native"],
       group: "tools", domain: MECHANISM_DOMAIN, tasks: [], risk: null, functionPrimary: null, functionLabels: [],
       mechanism: MECHANISM_ROLES.includes(role) ? role : null, paper: null, native: true,
     };
     const detail = {
       id: target.id, name, type: "dsh-plugin", repo, provider: "dsh-native", sourceName: name,
       sourceUrl: revision ? `https://github.com/${repo}/tree/${revision}` : `https://github.com/${repo}`,
-      repositoryUrl: `https://github.com/${repo}`, license: null, callable: false, aliases: [], description: "", tags: [], capabilities: [],
+      repositoryUrl: `https://github.com/${repo}`, license: null, callable: false, aliases: [], description: nativeDescription(name), tags: [], capabilities: [],
       evaluation: null, link: { status: "unmatched" }, install: null, relations: [], mechanism: summary.mechanism, paper: null, native: true,
     };
     return [{ summary, detail }];

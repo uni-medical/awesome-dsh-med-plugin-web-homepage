@@ -55,6 +55,5 @@ export function MetaHarnessSection() {
         <p className="meta-loop-note"><span aria-hidden="true">↻</span>{copy.loop}</p>
       </article>
     </div>
-    <p className="meta-footnote">{copy.footnote}</p>
   </section>;
 }

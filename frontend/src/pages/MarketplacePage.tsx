@@ -48,14 +48,13 @@ function FilterMenu({ indexed, params, onToggle, onSet }: { indexed: ReturnType<
 
 /** Domain resources plus the four runtime control classes (the paper's two layers). */
 function HarnessCoverage({ indexed, params, active, onPick }: { indexed: ReturnType<typeof useComponents>["indexed"]; params: URLSearchParams; active: HarnessLayer | ""; onPick: (layer: HarnessLayer) => void }) {
-  const { c, mechanisms, mechanismCoverage, adaptation, formatNumber } = useComponentCopy();
-  const [showAdaptation, setShowAdaptation] = useState(false);
+  const { c, mechanisms, mechanismCoverage, formatNumber } = useComponentCopy();
   // Counts follow the other filters (search, domain, type…) and match the list a click produces.
   const counts = useMemo(() => countBy(filterComponents(indexed, params, ["mech", "layer"]), item => item.mechanism ?? (item.native ? null : "capability")), [indexed, params]);
   const hasMechanisms = useMemo(() => indexed.some(entry => entry.item.mechanism), [indexed]);
   if (!hasMechanisms) return null;
   const label = (layer: HarnessLayer) => (layer === "capability" ? c.coverageTools : mechanisms[layer]);
-  const coverage = (layer: HarnessLayer) => (layer === "capability" ? adaptation.capability.provides : mechanismCoverage[layer]);
+  const coverage = (layer: HarnessLayer) => (layer === "capability" ? c.coverageToolsText : mechanismCoverage[layer]);
   return <section className="harness-coverage" aria-label={c.coverageTitle}>
     <p className="harness-coverage-title"><b>{c.coverageTitle}</b><span>{c.coverageHint}</span></p>
     <div className="harness-coverage-grid">
@@ -63,16 +62,6 @@ function HarnessCoverage({ indexed, params, active, onPick }: { indexed: ReturnT
         <span>{label(layer)}</span><strong>{formatNumber(counts.get(layer) ?? 0)}</strong><p>{coverage(layer)}</p>
       </button>)}
     </div>
-    <button type="button" className="harness-adapt-toggle" aria-expanded={showAdaptation} aria-controls="harness-adaptation" onClick={() => setShowAdaptation(value => !value)}>
-      {showAdaptation ? c.adaptHide : c.adaptToggle}<i aria-hidden="true">{showAdaptation ? "▴" : "▾"}</i>
-    </button>
-    {showAdaptation && <div className="harness-adapt-grid" id="harness-adaptation">
-      {HARNESS_LAYERS.map(layer => <dl key={layer} className={`harness-adapt-cell${active === layer ? " is-active" : ""}`} data-layer={layer}>
-        <dt className="harness-adapt-layer">{label(layer)}</dt>
-        <dt>{c.adaptProvides}</dt><dd>{adaptation[layer].provides}</dd>
-        <dt>{c.adaptSplit}</dt><dd>{adaptation[layer].split}</dd>
-      </dl>)}
-    </div>}
   </section>;
 }
 

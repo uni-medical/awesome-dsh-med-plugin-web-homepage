@@ -1,17 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { AUTHORS, CONTACT_EMAIL, CONTRIBUTION_WAYS, SITE_REPOSITORY, communityCopy, issueUrl } from "../src/lib/community";
-
-const templateDir = resolve(__dirname, "../../.github/ISSUE_TEMPLATE");
+import { CONTACT_EMAIL, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, UPSTREAM_REPOSITORY, communityCopy, issueUrl } from "../src/lib/community";
 
 describe("community page", () => {
   it("offers the same structure in both languages", () => {
     expect(Object.keys(communityCopy.zh).sort()).toEqual(Object.keys(communityCopy.en).sort());
-    for (const way of CONTRIBUTION_WAYS) {
-      expect(communityCopy.en.ways[way.key]).toBeDefined();
-      expect(communityCopy.zh.ways[way.key]).toBeDefined();
-      expect(communityCopy.en.ways[way.key].steps).toHaveLength(communityCopy.zh.ways[way.key].steps.length);
+    for (const key of CONTRIBUTION_KEYS) {
+      expect(communityCopy.en.ways[key].steps).toHaveLength(communityCopy.zh.ways[key].steps.length);
+      expect(communityCopy.en.ways[key].issueFields).toHaveLength(communityCopy.zh.ways[key].issueFields.length);
     }
   });
 
@@ -19,20 +14,22 @@ describe("community page", () => {
     expect(JSON.stringify(communityCopy.en)).not.toMatch(/[㐀-鿿]/);
   });
 
-  it("links every contribution route to an issue template that exists in the site repository", () => {
-    expect(SITE_REPOSITORY).toBe("uni-medical/sage-med-harness-homepage");
-    for (const way of CONTRIBUTION_WAYS) {
-      if (!way.template) continue;
-      expect(existsSync(resolve(templateDir, way.template))).toBe(true);
-      expect(issueUrl(way.template)).toBe(`https://github.com/${SITE_REPOSITORY}/issues/new?template=${way.template}`);
+  it("sends every contribution route to the Sage-Med-Harness repository with a pre-filled issue", () => {
+    expect(UPSTREAM_REPOSITORY).toBe("uni-medical/Sage-Med-Harness");
+    expect(ISSUES_URL).toBe("https://github.com/uni-medical/Sage-Med-Harness/issues");
+    expect(PULLS_URL).toBe("https://github.com/uni-medical/Sage-Med-Harness/pulls");
+    for (const key of CONTRIBUTION_KEYS) {
+      const url = new URL(issueUrl(communityCopy.en.ways[key]));
+      expect(`${url.origin}${url.pathname}`).toBe("https://github.com/uni-medical/Sage-Med-Harness/issues/new");
+      expect(url.searchParams.get("title")).toBe(communityCopy.en.ways[key].issueTitle);
+      for (const field of communityCopy.en.ways[key].issueFields) expect(url.searchParams.get("body")).toContain(field);
     }
-    expect(readFileSync(resolve(templateDir, "config.yml"), "utf8")).toContain(CONTACT_EMAIL);
   });
 
-  it("lists the paper's authors in order with the equal-contribution and corresponding marks", () => {
-    expect(AUTHORS.map(author => author.name)).toEqual(["Jiashi Lin", "Jianghan Shen", "Chenyu Wang", "Jie Huang", "Yiling Zhou", "Junzhi Ning", "Shaocong Wei", "Yirong Chen", "Ziyan Huang"]);
-    expect(AUTHORS.filter(author => author.equal).map(author => author.name)).toEqual(["Jiashi Lin", "Jianghan Shen"]);
-    expect(AUTHORS.filter(author => author.corresponding).map(author => author.name)).toEqual(["Ziyan Huang"]);
+  it("shows no team names, no admission flow and keeps one contact address", () => {
+    const text = JSON.stringify(communityCopy);
+    for (const name of ["Jiashi", "Jianghan", "Ziyan", "Junzhi"]) expect(text).not.toContain(name);
+    expect(text).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
     expect(CONTACT_EMAIL).toBe("huangziyan@pjlab.org.cn");
   });
 });

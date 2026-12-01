@@ -1,4 +1,4 @@
-// Links standardized catalog entries (awesome-dsh-med-plugin@integrate) to
+// Links standardized catalog entries (Sage-Med-Harness@integrate) to
 // per-entry evaluation rows (entry-scores.tsv on user-card-taxonomy-20261112).
 //
 // The two datasets share no identifier. Each evaluation row carries a

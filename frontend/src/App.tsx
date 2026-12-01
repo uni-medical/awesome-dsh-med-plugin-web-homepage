@@ -26,6 +26,5 @@ export default function App() {
       <Route path="/research" element={<Navigate to="/marketplace" replace/>}/>
       <Route path="*" element={<main className="market"><h1>{t("app.notFound")}</h1><Link to="/">{t("app.returnHome")}</Link></main>}/>
     </Routes>
-    <footer className="footer">{t("app.footer")} <span>{t("app.snapshot")}</span></footer>
   </>;
 }
