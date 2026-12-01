@@ -346,12 +346,11 @@ html[data-motion="reduced"] .component-card:hover { transform: none; }
 
 /* Copyable command blocks */
 .copy-block { position: relative; display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--theme-control-bg, rgba(183, 219, 255, .06)); }
-.copy-block pre { flex: 1; min-width: 0; margin: 0; overflow-x: auto; color: var(--theme-heading, #e7efff); font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+.copy-block pre { flex: 1; min-width: 0; margin: 0; overflow: visible; color: var(--theme-heading, #e7efff); font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .copy-block button { flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 6px; color: var(--theme-accent-text, #cfe2ff); background: var(--theme-raised-bg, transparent); font-size: 12px; cursor: pointer; }
 .copy-block button:hover { border-color: var(--theme-splitter-grip-border, #3f6eb4); }
 .copy-block.is-inline { margin: 0; padding: 5px 8px; }
-.copy-block:not(.is-inline) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.copy-block.is-inline pre { white-space: nowrap; }
+/* Commands wrap instead of scrolling sideways; the copied text is unchanged. */
 .install-panel .panel-field { grid-template-columns: 72px minmax(0, 1fr); align-items: center; }
 
 /* Catalogue relations: one colour per family */
