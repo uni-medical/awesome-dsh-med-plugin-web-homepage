@@ -155,3 +155,12 @@ html[data-motion="full"] .landing-page .journey-track { transition: transform 65
 .landing-hero-copy > p { max-width: 720px; }
 .meta-formula { justify-content: center; }
 @media (max-width: 520px) { .meta-formula { align-items: stretch; } }
+
+/* Component constellation beside the hero copy; stacked below 1000px. */
+.component-constellation { position: relative; width: min(100%, 600px); aspect-ratio: 1; justify-self: center; touch-action: pan-y; animation: landing-enter 1s .3s both; }
+.component-constellation canvas { display: block; }
+@media (min-width: 1000px) {
+  .landing-page .landing-hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(24px, 3vw, 56px); padding: 72px 0 56px; }
+}
+@media (max-width: 999px) { .component-constellation { width: min(100%, 440px); } }
+@media (max-width: 520px) { .component-constellation { width: min(100%, 340px); } }
