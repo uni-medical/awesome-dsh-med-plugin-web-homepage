@@ -1,0 +1,37 @@
+name: Correct an audit card or relation / 纠正审计卡或组件关系
+description: A wrong verdict, function, medical claim or relation on the site. 网站上的风险结论、功能、医学描述或组件关系有误。
+title: "[Correction] "
+labels: ["audit-correction"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component ID / 组件 ID
+      description: Shown in the detail dialog under the raw fields. 在详情弹窗的原始字段里可以看到。
+      placeholder: mcp:owner/repo/tool
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is wrong / 哪部分有误
+      options:
+        - Safety risk / 安全风险
+        - What it does / 它会做什么
+        - Quality profile / 质量画像
+        - Medical content / 医学相关内容
+        - Relation between components / 组件关系
+        - Install command / 安装命令
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you saw and what it should be / 看到的内容与应有的内容
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Link to the source line or document / 源码行或文档链接

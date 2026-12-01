@@ -72,7 +72,7 @@ describe("component list filters", () => {
 describe("workspace routes", () => {
   it("generates static entry points for every workspace route, including redirects", () => {
     const script = readFileSync(new URL("../scripts/generate-routes.mjs", import.meta.url), "utf8");
-    for (const route of ["marketplace", "graph", "settings", "collections", "research"]) {
+    for (const route of ["marketplace", "graph", "community", "settings", "collections", "research"]) {
       expect(script).toContain(`"${route}"`);
     }
   });

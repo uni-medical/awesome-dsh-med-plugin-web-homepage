@@ -905,3 +905,11 @@ html[data-motion="reduced"] .marketplace-workbench .rail-item::before { animatio
 /* Logo image inside the rail brand mark */
 .marketplace-workbench .rail-brand { overflow: hidden; padding: 0; }
 .marketplace-workbench .rail-brand img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Seven rail items must fit one row on a 375 px phone. */
+@media (max-width: 520px) {
+  .marketplace-workbench .market-rail { gap: 10px; padding-inline: 10px; }
+  .marketplace-workbench .rail-brand { width: 36px; height: 36px; }
+  .marketplace-workbench .rail-links { gap: 4px; }
+  .marketplace-workbench .rail-item { width: 36px; height: 36px; }
+}
