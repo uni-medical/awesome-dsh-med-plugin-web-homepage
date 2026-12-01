@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTACT_EMAIL, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, UPSTREAM_REPOSITORY, communityCopy, issueUrl } from "../src/lib/community";
+import { CONTACTS, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, UPSTREAM_REPOSITORY, communityCopy, issueUrl } from "../src/lib/community";
 
 describe("community page", () => {
   it("offers the same structure in both languages", () => {
@@ -26,10 +26,11 @@ describe("community page", () => {
     }
   });
 
-  it("shows no team names, no admission flow and keeps one contact address", () => {
-    const text = JSON.stringify(communityCopy);
-    for (const name of ["Jiashi", "Jianghan", "Ziyan", "Junzhi"]) expect(text).not.toContain(name);
-    expect(text).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
-    expect(CONTACT_EMAIL).toBe("huangziyan@pjlab.org.cn");
+  it("lists the two contacts by name and email: Jiashi Lin, then Ziyan Huang", () => {
+    expect(CONTACTS.map(contact => [contact.name, contact.email])).toEqual([
+      ["Jiashi Lin", "linjiashi01@outlook.com"],
+      ["Ziyan Huang", "huangziyan@pjlab.org.cn"],
+    ]);
+    expect(JSON.stringify(communityCopy)).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
   });
 });

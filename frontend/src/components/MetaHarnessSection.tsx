@@ -32,7 +32,6 @@ export function MetaHarnessSection() {
       <article className="meta-layer">
         <span className="meta-layer-index">01</span>
         <h3>{copy.ecosystemTitle}</h3>
-        <p>{copy.ecosystemText}</p>
         <dl className="meta-stats">
           <div><dt>{copy.domainResources}</dt><dd>{formatNumber(evidence.domainResources)}</dd></div>
           <div><dt>{copy.runtimeControls}</dt><dd>{formatNumber(evidence.mechanismTotal)}</dd></div>
@@ -44,7 +43,6 @@ export function MetaHarnessSection() {
       <article className="meta-layer">
         <span className="meta-layer-index">02</span>
         <h3>{copy.composerTitle}</h3>
-        <p>{copy.composerText}</p>
         <ol className="meta-loop">
           {copy.steps.map(step => <li key={step.title}>
             <b>{step.title}</b>

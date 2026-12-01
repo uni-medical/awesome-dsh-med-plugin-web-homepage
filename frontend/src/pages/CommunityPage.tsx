@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, communityCopy, issueUrl } from "../lib/community";
+import { CONTACTS, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, communityCopy, issueUrl } from "../lib/community";
 import { useUiLanguage } from "../state/useUiLanguage";
 
 /** How to contribute, acknowledgements and contact. */
@@ -39,7 +39,9 @@ export function CommunityPage() {
     <section className="community-section" aria-labelledby="community-contact">
       <h2 id="community-contact">{copy.contactTitle}</h2>
       <dl className="community-contact">
-        <div><dt>{copy.contactEmailLabel}</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd><dd className="community-muted">{copy.contactEmail}</dd></div>
+        <div><dt className="community-contact-lead">{copy.contactEmail}</dt>
+          {CONTACTS.map(contact => <dd key={contact.email} className="community-person"><b>{contact.name}</b><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>)}
+        </div>
         <div><dt>{copy.contactIssues}</dt><dd><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{ISSUES_URL.replace("https://", "")} ↗</a></dd><dd className="community-muted">{copy.contactIssuesText}</dd></div>
       </dl>
     </section>

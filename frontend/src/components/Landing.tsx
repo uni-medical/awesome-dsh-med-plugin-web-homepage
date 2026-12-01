@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Brand } from "./Brand";
+import { ComponentConstellation } from "./ComponentConstellation";
 import { ThemeToggle } from "./ThemeToggle";
 import { landingCopy } from "../lib/landing";
 import { useUiLanguage } from "../state/useUiLanguage";
@@ -33,5 +34,6 @@ export function LandingHero() {
       <div className="landing-actions"><Link viewTransition className="landing-primary" to="/marketplace">{copy.browse}<span aria-hidden="true">↗</span></Link><a className="landing-secondary" href={repositoryUrl}>GitHub <span aria-hidden="true">↗</span></a></div>
       <a className="landing-explore" href="#research-path"><span aria-hidden="true">↓</span>{copy.explore}</a>
     </div>
+    <ComponentConstellation/>
   </section>;
 }

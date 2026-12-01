@@ -26,7 +26,7 @@ export const JOURNEY_FRAMES: readonly { index: string; image: string; en: FrameT
     index: "04",
     image: "market.jpg",
     en: { keyword: "CONSOLIDATE", title: "Ecosystem consolidation and reuse", text: "Verified agents are archived as version-pinned, model-agnostic specifications for direct reuse or warm start, and validated pairings and quarantined revisions update the relation graph." },
-    zh: { keyword: "回存", title: "回存生态与复用", text: "验证通过的智能体存为固定版本、与模型无关的规格，可直接复用或作为起点；验证过的组合与被隔离的版本同步更新到关系图。" },
+    zh: { keyword: "沉淀", title: "生态沉淀与复用", text: "验证通过的智能体沉淀为固定版本、与模型无关的规格，可直接复用或作为起点；验证过的组合与被隔离的版本同步更新到关系图。" },
   },
 ];
 
@@ -34,7 +34,6 @@ export const journeyCopy = {
   en: {
     eyebrow: "CO-EVOLVING HARNESS COMPOSER",
     title: "How each medical agent is built and improved.",
-    hint: "Four stages from the paper. Swipe or use the arrows to browse.",
     stageLabel: "Composer stages; use the left and right arrow keys",
     previous: "Previous stage",
     next: "Next stage",
@@ -46,7 +45,6 @@ export const journeyCopy = {
   zh: {
     eyebrow: "协同演化 Harness 组装器",
     title: "每个医学智能体如何被构建和改进。",
-    hint: "论文中的四个阶段，左右滑动或点击箭头浏览。",
     stageLabel: "组装器阶段；使用左右方向键",
     previous: "上一个阶段",
     next: "下一个阶段",

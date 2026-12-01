@@ -426,3 +426,6 @@ html[data-motion="reduced"] .component-card:hover { transform: none; }
 .community-contact dd { margin: 4px 0 0; font-size: 13px; overflow-wrap: anywhere; }
 .community-muted { color: var(--theme-muted, #8ea3c0); line-height: 1.6; }
 .community-thanks { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+.community-contact-lead { color: var(--theme-text, #b7c6dd) !important; font-weight: 400 !important; }
+.community-person { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px !important; }
+.community-person b { color: var(--theme-heading, #eef4ff); font-weight: 600; }
