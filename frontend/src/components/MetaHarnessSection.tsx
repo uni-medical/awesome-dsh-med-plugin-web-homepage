@@ -17,7 +17,6 @@ export function MetaHarnessSection() {
       <span className="landing-eyebrow">{copy.eyebrow}</span>
       <h2 id="meta-harness-title">{copy.title}</h2>
     </div>
-    <p className="meta-intro">{copy.intro}</p>
 
     <div className="meta-formula" role="group" aria-label={copy.formula.map(part => part.term).join(" = ")}>
       <span className="meta-term is-result"><b>{agent.term}</b></span>

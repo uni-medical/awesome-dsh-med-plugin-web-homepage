@@ -44,7 +44,6 @@ export const metaHarnessCopy = {
   en: {
     eyebrow: "CO-EVOLVING META-HARNESS",
     title: "How Sage-Med-Harness builds a medical agent",
-    intro: "A medical agent is split into three parts. The language model and the base harness stay fixed; medical components are chosen per task, then refined through independent evaluation.",
     formula: [
       { term: "Medical agent", note: "" },
       { term: "LLM", note: "Understanding, reasoning and tool use" },
@@ -68,7 +67,6 @@ export const metaHarnessCopy = {
   zh: {
     eyebrow: "协同演化 META-HARNESS",
     title: "书生·青囊如何构建医学智能体",
-    intro: "医学智能体由三部分组成。大模型和基础 Harness 保持不变，医学组件按任务挑选组合，再经过独立评估不断改进。",
     formula: [
       { term: "医学智能体", note: "" },
       { term: "大模型", note: "理解、推理与工具调用" },

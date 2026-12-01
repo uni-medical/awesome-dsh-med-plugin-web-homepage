@@ -14,7 +14,6 @@ export function CommunityPage() {
 
     <section className="community-section" aria-labelledby="community-contribute">
       <h2 id="community-contribute">{copy.contributeTitle}</h2>
-      <p className="community-lead">{copy.contributeIntro}</p>
       <div className="community-ways">
         {CONTRIBUTION_KEYS.map(key => {
           const way = copy.ways[key];
@@ -42,7 +41,7 @@ export function CommunityPage() {
         <div><dt className="community-contact-lead">{copy.contactEmail}</dt>
           {CONTACTS.map(contact => <dd key={contact.email} className="community-person"><b>{contact.name}</b><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>)}
         </div>
-        <div><dt>{copy.contactIssues}</dt><dd><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{ISSUES_URL.replace("https://", "")} ↗</a></dd><dd className="community-muted">{copy.contactIssuesText}</dd></div>
+        <div><dt>{copy.contactIssues}</dt><dd><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{ISSUES_URL.replace("https://", "")} ↗</a></dd></div>
       </dl>
     </section>
   </div>;

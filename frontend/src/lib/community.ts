@@ -25,18 +25,17 @@ export function issueUrl(way: Way): string {
 
 export const communityCopy: Record<"en" | "zh", {
   eyebrow: string; title: string; intro: string;
-  contributeTitle: string; contributeIntro: string;
+  contributeTitle: string;
   ways: Record<ContributionKey, Way>;
   pullRequests: string;
   thanksTitle: string; thanks: string[];
-  contactTitle: string; contactEmail: string; contactIssues: string; contactIssuesText: string;
+  contactTitle: string; contactEmail: string; contactIssues: string;
 }> = {
   en: {
     eyebrow: "COMMUNITY",
     title: "Build the ecosystem with us",
     intro: "Sage-Med-Harness grows through contributions: components from open-source projects, runtime controls from papers, and corrections from the people who use them.",
     contributeTitle: "How to contribute",
-    contributeIntro: "Each route opens a new issue in the Sage-Med-Harness repository on GitHub. A GitHub account is needed.",
     ways: {
       component: {
         title: "Submit a component",
@@ -83,14 +82,12 @@ export const communityCopy: Record<"en" | "zh", {
     contactTitle: "Contact",
     contactEmail: "For collaboration and research questions, write to:",
     contactIssues: "GitHub issues",
-    contactIssuesText: "For questions about components, audit cards or this site, so others can follow the answer.",
   },
   zh: {
     eyebrow: "社区",
     title: "和我们一起共建生态",
     intro: "书生·青囊靠大家一起完善：开源项目里的组件、论文中的运行控制，以及使用者提出的修正。",
     contributeTitle: "如何参与贡献",
-    contributeIntro: "每种方式都会在 GitHub 上的 Sage-Med-Harness 仓库里新建一个 Issue，需要先登录 GitHub 账号。",
     ways: {
       component: {
         title: "提交组件",
@@ -137,6 +134,5 @@ export const communityCopy: Record<"en" | "zh", {
     contactTitle: "联系我们",
     contactEmail: "合作与研究相关的问题，请联系：",
     contactIssues: "GitHub Issues",
-    contactIssuesText: "关于组件、审计卡或本网站的问题，方便其他人一起看到回复。",
   },
 };

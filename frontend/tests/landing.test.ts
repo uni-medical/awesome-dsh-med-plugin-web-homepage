@@ -32,6 +32,7 @@ describe("Meta-Harness section copy", () => {
   it("has the same structure in both languages, with four composer steps", () => {
     expect(Object.keys(metaHarnessCopy.zh).sort()).toEqual(Object.keys(metaHarnessCopy.en).sort());
     expect(metaHarnessCopy.en.steps).toHaveLength(4);
+    for (const locale of ["en", "zh"] as const) expect(metaHarnessCopy[locale]).not.toHaveProperty("intro");
     expect(metaHarnessCopy.zh.steps).toHaveLength(4);
     expect(metaHarnessCopy.en.formula.map(part => part.term)).toEqual(["Medical agent", "LLM", "Base harness", "Medical components"]);
   });

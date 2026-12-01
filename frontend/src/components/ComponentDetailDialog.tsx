@@ -151,7 +151,7 @@ function MedicalPanel({ detail, card, copy }: { detail: ComponentDetail; card: E
       {medical.noMedicalContent && <p className="panel-verdict is-muted">{c.medicalNone}{medical.noneReason ? `: ${medical.noneReason}` : ""}</p>}
       {Object.entries(medical.groups).map(([group, items]) => <div className="medical-group" key={group}>
         <h4>{e(group)}</h4>
-        {items.map(item => <div className="medical-item" key={`${item.code}-${item.text}`}><p lang="zh-CN">{item.text}</p><small>{item.code} · {e(item.label)}{item.evidence.length ? ` · ${item.evidence.join(", ")}` : ""}</small></div>)}
+        {items.map(item => <div className="medical-item" key={`${item.code}-${item.text}`}><p lang="zh-CN">{item.text}</p><small>{item.code} · {e(item.label)}</small></div>)}
       </div>)}
       {medical.audience && <p className="panel-sub">{c.audience}: {e(medical.audience)}{medical.expertReview ? ` · ${c.expertReview}` : ""}</p>}
       {medical.authorStatements.length > 0 && <div className="panel-field"><span>{c.authorStatements}</span>{medical.authorStatements.map(item => <p key={item.text}>{item.text}</p>)}</div>}
@@ -184,7 +184,7 @@ function DetailBody({ detail, byId, onOpen, copy }: { detail: ComponentDetail; b
   </div>;
 }
 
-export function ComponentDetailDialog({ entryId, onClose, onOpen, showMapLink = true, showMarketLink = false }: { entryId: string | null; onClose: () => void; onOpen: (id: string) => void; showMapLink?: boolean; showMarketLink?: boolean }) {
+export function ComponentDetailDialog({ entryId, onClose, onOpen, showMapLink = true }: { entryId: string | null; onClose: () => void; onOpen: (id: string) => void; showMapLink?: boolean }) {
   const copy = useComponentCopy();
   const { c, kindOf, sourceOf } = copy;
   const { detail, loading, error, missing } = useComponentDetail(entryId);
@@ -209,7 +209,6 @@ export function ComponentDetailDialog({ entryId, onClose, onOpen, showMapLink = 
           {detail && <p><b>{kindOf(detail)}</b> · {sourceOf(detail)}</p>}
         </div>
         <div className="component-dialog-actions">
-          {detail && showMarketLink && <Link className="dialog-secondary" to={`/marketplace?q=${encodeURIComponent(detail.name)}&entry=${encodeURIComponent(detail.id)}`}>{c.openInEcosystem} ↗</Link>}
           {detail && showMapLink && <Link className="dialog-secondary" to={`/graph?focus=${encodeURIComponent(detail.id)}`}>{c.openMap} ↗</Link>}
           {detail && <PlanToggle component={detail}/>}
           <button type="button" className="dialog-close" onClick={onClose} aria-label={c.close}>×</button>
