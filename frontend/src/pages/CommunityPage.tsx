@@ -40,7 +40,7 @@ export function CommunityPage() {
       <h2 id="community-contact">{copy.contactTitle}</h2>
       <dl className="community-contact">
         <div><dt className="community-contact-lead">{copy.contactEmail}</dt>
-          {CONTACTS.map(contact => <dd key={contact.email} className="community-person"><b>{contact.name}</b><span>{contact.role[locale]}</span><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>)}
+          {CONTACTS.map(contact => <dd key={contact.email} className="community-person"><b>{contact.name}</b><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>)}
         </div>
         <div><dt>{copy.contactIssues}</dt><dd><a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">{ISSUES_URL.replace("https://", "")} ↗</a></dd><dd className="community-muted">{copy.contactIssuesText}</dd></div>
       </dl>

@@ -26,13 +26,11 @@ describe("community page", () => {
     }
   });
 
-  it("lists the two contacts: Jiashi Lin first, and Ziyan Huang as project lead", () => {
+  it("lists the two contacts by name and email: Jiashi Lin, then Ziyan Huang", () => {
     expect(CONTACTS.map(contact => [contact.name, contact.email])).toEqual([
       ["Jiashi Lin", "linjiashi01@outlook.com"],
       ["Ziyan Huang", "huangziyan@pjlab.org.cn"],
     ]);
-    expect(CONTACTS[1].role.en).toBe("Project lead");
-    expect(CONTACTS[1].role.zh).toBe("项目负责人");
     expect(JSON.stringify(communityCopy)).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
   });
 });

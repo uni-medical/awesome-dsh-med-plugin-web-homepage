@@ -3,10 +3,10 @@
 // pre-filled issue, so it works without issue templates in that repository.
 
 export const UPSTREAM_REPOSITORY = "uni-medical/Sage-Med-Harness";
-/** People to contact: the co-first author who maintains the project, then the project lead. */
-export const CONTACTS: readonly { name: string; email: string; role: { en: string; zh: string } }[] = [
-  { name: "Jiashi Lin", email: "linjiashi01@outlook.com", role: { en: "Co-first author", zh: "共同第一作者" } },
-  { name: "Ziyan Huang", email: "huangziyan@pjlab.org.cn", role: { en: "Project lead", zh: "项目负责人" } },
+/** People to contact: Jiashi Lin first, then the project lead Ziyan Huang. */
+export const CONTACTS: readonly { name: string; email: string }[] = [
+  { name: "Jiashi Lin", email: "linjiashi01@outlook.com" },
+  { name: "Ziyan Huang", email: "huangziyan@pjlab.org.cn" },
 ];
 
 export const ISSUES_URL = `https://github.com/${UPSTREAM_REPOSITORY}/issues`;
