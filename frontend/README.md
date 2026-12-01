@@ -52,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-With the repository base path configured, open `http://localhost:5173/awesome-dsh-med-plugin-web-homepage/`.
+With the repository base path configured, open `http://localhost:5173/sage-med-harness/`.
 
 ## Verify
 
