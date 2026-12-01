@@ -59,7 +59,6 @@ a.evidence-card:hover { translate: 0 -4px; border-color: var(--theme-focus, #8dd
 /* Meta-Harness: agent decomposition, two layers, composer loop */
 .meta-harness { position: relative; z-index: 1; width: min(1440px, calc(100% - 80px)); margin: auto; border-top: 1px solid var(--theme-border, #b4d4ff1c); padding: 48px 0 40px; }
 .meta-harness .landing-section-heading { margin-bottom: 14px; }
-.meta-intro { max-width: 760px; margin: 0 0 26px; color: var(--theme-text, #9dafc5); font-size: 15px; line-height: 1.75; }
 .meta-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-bottom: 18px; }
 .meta-term-group { display: contents; }
 .meta-term { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 150px; padding: 14px 18px; border: 1px solid var(--theme-border, #adceff17); border-radius: 14px; background: var(--theme-panel-bg, #16354d18); }
@@ -164,3 +163,23 @@ html[data-motion="full"] .landing-page .journey-track { transition: transform 65
 }
 @media (max-width: 999px) { .component-constellation { width: min(100%, 440px); } }
 @media (max-width: 520px) { .component-constellation { width: min(100%, 340px); } }
+
+/* Formula: display lettering for the four terms; the agent and the components carry gradient ink. */
+.landing-page .meta-formula { --formula-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif", Georgia, serif; gap: 14px; margin: 6px 0 30px; }
+html[data-theme="dark"] .landing-page .meta-formula { --formula-agent: linear-gradient(120deg, #f2fbf7 0%, #9fe6cc 50%, #5cc4a5 100%); --formula-components: linear-gradient(100deg, #7fb0ff 0%, #b79bff 30%, #4fd1c3 60%, #f3b06a 85%, #ef7fa3 100%); }
+html[data-theme="light"] .landing-page .meta-formula { --formula-agent: linear-gradient(120deg, #1f4537 0%, #2c6e58 60%, #3a8a70 100%); --formula-components: linear-gradient(100deg, #2b61c6 0%, #7448d0 30%, #11807a 60%, #b8640f 85%, #c43d6b 100%); }
+.landing-page .meta-term { gap: 6px; min-width: 170px; padding: 18px 24px; }
+.landing-page .meta-term b { width: fit-content; font-family: var(--formula-display); font-size: clamp(21px, 1.9vw, 27px); font-weight: 700; line-height: 1.2; letter-spacing: .02em; }
+.landing-page .meta-term small { font-size: 12.5px; }
+.landing-page .meta-term.is-result { padding-inline: 30px; }
+.landing-page .meta-term.is-result b { font-size: clamp(26px, 2.5vw, 34px); }
+.landing-page .meta-term.is-result b,
+.landing-page .meta-term.is-components b,
+.landing-page .meta-operator { color: transparent; -webkit-background-clip: text; background-clip: text; }
+.landing-page .meta-term.is-result b, .landing-page .meta-operator { background-image: var(--formula-agent); }
+.landing-page .meta-term.is-components b { background-image: var(--formula-components); background-size: 220% 100%; animation: formula-shimmer 9s ease-in-out infinite alternate; }
+.landing-page .meta-operator { font-family: var(--formula-display); font-size: clamp(30px, 2.6vw, 40px); font-weight: 300; line-height: 1; }
+@keyframes formula-shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+html[data-motion="reduced"] .landing-page .meta-term.is-components b { animation: none; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) .landing-page .meta-term.is-components b { animation: none; } }
+@media (max-width: 520px) { .landing-page .meta-term { padding: 14px 18px; } .landing-page .meta-operator { padding-left: 22px; } }

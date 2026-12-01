@@ -33,4 +33,12 @@ describe("community page", () => {
     ]);
     expect(JSON.stringify(communityCopy)).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
   });
+
+  it("drops the GitHub-account note and the issues explanation", () => {
+    for (const locale of ["en", "zh"] as const) {
+      expect(communityCopy[locale]).not.toHaveProperty("contributeIntro");
+      expect(communityCopy[locale]).not.toHaveProperty("contactIssuesText");
+    }
+    expect(JSON.stringify(communityCopy)).not.toMatch(/GitHub 账号|GitHub account|一起看到回复/);
+  });
 });
