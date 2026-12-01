@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { CONSTELLATION_HUBS, arcBetween, buildConstellation, project, rotate, type PointKind } from "../lib/constellation";
+import { CONSTELLATION_HUBS, arcBetween, buildConstellation, cycle, project, rotate, type PointKind } from "../lib/constellation";
 import { useUiLanguage } from "../state/useUiLanguage";
 
 const POINT_COUNT = 1800;
@@ -75,7 +75,7 @@ function drawFrame({ context, size, ratio, yaw, pitch, time, labels, fontFamily 
       context.lineTo(path[step].x, path[step].y);
       context.stroke();
     }
-    const head = path[Math.floor((((time / 4200) + arcPosition * 0.17) % 1) * ARC_STEPS)];
+    const head = path[Math.min(ARC_STEPS, Math.floor(cycle(time / 4200 + arcPosition * 0.17) * ARC_STEPS))];
     const light = context.createRadialGradient(head.x, head.y, 0, head.x, head.y, 6 * head.scale);
     light.addColorStop(0, `rgba(${color},${0.3 + head.depth * 0.7})`);
     light.addColorStop(1, `rgba(${color},0)`);
@@ -98,7 +98,7 @@ function drawFrame({ context, size, ratio, yaw, pitch, time, labels, fontFamily 
       context.moveTo(from.x, from.y);
       context.lineTo(to.x, to.y);
       context.stroke();
-      const progress = ((time / 2600) + linkPosition / LINKS_PER_HUB + hubPosition * 0.13) % 1;
+      const progress = cycle(time / 2600 + linkPosition / LINKS_PER_HUB + hubPosition * 0.13);
       context.fillStyle = `rgba(${color},${0.25 + depth * 0.7})`;
       context.beginPath();
       context.arc(from.x + (to.x - from.x) * progress, from.y + (to.y - from.y) * progress, 1.4 * from.scale, 0, Math.PI * 2);
@@ -180,7 +180,7 @@ export function ComponentConstellation() {
       drawFrame({ context, size, ratio, yaw: time * SPIN_SPEED + tilt.x * POINTER_YAW, pitch: BASE_PITCH + tilt.y * POINTER_PITCH, time, labels: labelsRef.current, fontFamily });
     };
     const loop = (now: number) => {
-      elapsed = now - startedAt;
+      elapsed = Math.max(0, now - startedAt);
       render(elapsed);
       frameId = requestAnimationFrame(loop);
     };
