@@ -1,0 +1,54 @@
+name: Submit a component / 提交组件
+description: Suggest a Skill, MCP tool, CLI or Harness Plugin for the Sage-Med-Harness ecosystem. 推荐一个 Skill、MCP 工具、CLI 或 Harness 插件。
+title: "[Component] "
+labels: ["component-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every component is screened, pinned to a revision and audited (static checks, sandbox installation, documentation review) before it is admitted. An audit card is a recommendation under fixed rules, not a safety certification.
+        所有组件都会先筛选、固定版本并审计（静态检查、沙箱安装、文档审阅），通过后才会收录。审计卡是按固定规则给出的建议，不代表安全认证。
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository / 源码仓库
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Component type / 组件类型
+      options: [Skill, MCP tool, CLI, Harness Plugin, Not sure / 不确定]
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Path to the component in the repository / 组件在仓库中的路径
+      description: For example the SKILL.md directory, the MCP server or the CLI package. 例如 SKILL.md 所在目录、MCP 服务或 CLI 包。
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What it does and its medical or biomedical use / 功能与医学用途
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Credentials, network access or patient data it needs / 需要的凭据、网络访问或患者数据
+      description: Write "none" if it needs none. 如果不需要，填「无」。
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License / 许可证
+    validations:
+      required: true
+  - type: checkboxes
+    id: relation
+    attributes:
+      label: Your relation to the project / 你与该项目的关系
+      options:
+        - label: I am an author or maintainer of this component. 我是该组件的作者或维护者。

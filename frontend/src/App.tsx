@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes } from "react-router-dom";
 import { WorkbenchLayout } from "./components/WorkbenchLayout";
 import { CapabilityGraphPage } from "./pages/CapabilityGraphPage";
+import { CommunityPage } from "./pages/CommunityPage";
 import { HomePage } from "./pages/HomePage";
 import { MarketplacePage } from "./pages/MarketplacePage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -18,6 +19,7 @@ export default function App() {
       <Route element={<WorkbenchLayout/>}>
         <Route path="/marketplace" element={<MarketplacePage/>}/>
         <Route path="/graph" element={<CapabilityGraphPage/>}/>
+        <Route path="/community" element={<CommunityPage/>}/>
         <Route path="/settings" element={<SettingsPage/>}/>
       </Route>
       <Route path="/collections" element={<Navigate to="/marketplace" replace/>}/>
