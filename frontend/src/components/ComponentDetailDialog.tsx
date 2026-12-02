@@ -51,12 +51,17 @@ function InstallPanel({ detail, copy }: { detail: ComponentDetail; copy: Copy })
   </Panel>;
 }
 
+/** Threat areas the source review covers; shown when a card raises none of them. */
+const REVIEWED_THREATS = ["凭据与授权", "外部通信", "代码执行", "服务暴露", "患者数据", "供应链", "工具与指令完整性"] as const;
+
 function RiskPanel({ card, copy }: { card: EvaluationCard; copy: Copy }) {
   const { c, e } = copy;
+  const clear = card.risk.lines.length === 0 && card.risk.threats.length === 0;
   return <Panel title={c.risk} className={`risk-panel risk-${card.risk.level}`}>
     <p className="panel-verdict">{e(card.risk.verdict)}</p>
     {card.risk.subcategory && <p className="panel-sub">{e(card.risk.subcategory)}</p>}
     {card.risk.lines.length > 0 && <ul className="panel-lines">{card.risk.lines.map(line => <li key={line}>{e(line)}</li>)}</ul>}
+    {clear && <div className="panel-field risk-reviewed"><span>{c.riskReviewed}</span><Chips values={REVIEWED_THREATS.map(e)}/></div>}
     {card.risk.threats.length > 0 && <div className="panel-field"><span>{c.threats}</span><Chips values={card.risk.threats.map(threat => threat.subLabels.length ? `${e(threat.type)}: ${threat.subLabels.map(e).join(", ")}` : e(threat.type))}/></div>}
     <div className="panel-field"><span>{c.compatibility}</span><p>{e(card.compatibility.label)}</p></div>
     {card.compatibility.warnings.length > 0 && <ul className="panel-lines">{card.compatibility.warnings.map(line => <li key={line}>{e(line)}</li>)}</ul>}

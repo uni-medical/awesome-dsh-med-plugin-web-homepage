@@ -5,7 +5,7 @@
 export const UPSTREAM_REPOSITORY = "uni-medical/Sage-Med-Harness";
 /** People to contact: Jiashi Lin first, then the project lead Ziyan Huang. */
 export const CONTACTS: readonly { name: string; email: string }[] = [
-  { name: "Jiashi Lin", email: "linjiashi01@outlook.com" },
+  { name: "Jiashi Lin", email: "linjiashi@pjlab.org.cn" },
   { name: "Ziyan Huang", email: "huangziyan@pjlab.org.cn" },
 ];
 
