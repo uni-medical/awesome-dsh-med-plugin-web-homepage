@@ -77,12 +77,11 @@ function QualityPanel({ card, copy }: { card: EvaluationCard; copy: Copy }) {
   const { c, e } = copy;
   const axes = card.quality.map(axis => ({ ...axis, label: e(axis.label) }));
   const cost = axes.find(axis => axis.key === "cost");
-  const sources = [...new Set(card.quality.map(axis => e(axis.source)))];
   return <Panel title={c.quality} className="quality-panel">
     <div className="quality-layout">
       <QualityRadar axes={axes} notReviewed={c.notReviewed}/>
       <div className="quality-notes">
-        <p className="panel-sub">{c.qualityScale} · {sources.join(" / ")}</p>
+        <p className="panel-sub">{c.qualityScale}</p>
         {cost && <>
           <p className="quality-cost">{cost.label} · {cost.score === null ? c.notReviewed : `${cost.score} / 5`}</p>
           {cost.reason && <p>{e(cost.reason)}</p>}
@@ -90,9 +89,6 @@ function QualityPanel({ card, copy }: { card: EvaluationCard; copy: Copy }) {
         </>}
       </div>
     </div>
-    <details className="panel-more"><summary>{c.axisSources}</summary>
-      <dl>{axes.map(axis => <div key={axis.key}><dt>{axis.label}</dt><dd>{axis.score ?? c.notReviewed} · {e(axis.source)}{axis.notes?.length ? ` · ${axis.notes.map(e).join("; ")}` : ""}</dd></div>)}</dl>
-    </details>
   </Panel>;
 }
 
@@ -154,11 +150,9 @@ function MedicalPanel({ detail, card, copy }: { detail: ComponentDetail; card: E
         {items.map(item => <div className="medical-item" key={`${item.code}-${item.text}`}><p lang="zh-CN">{item.text}</p><small>{item.code} · {e(item.label)}</small></div>)}
       </div>)}
       {medical.audience && <p className="panel-sub">{c.audience}: {e(medical.audience)}{medical.expertReview ? ` · ${c.expertReview}` : ""}</p>}
-      {medical.authorStatements.length > 0 && <div className="panel-field"><span>{c.authorStatements}</span><div className="panel-field-list">{medical.authorStatements.map(item => <p key={item.text}>{item.text}</p>)}</div></div>}
     </>}
     {detail.capabilities.map((capability, index) => <CapabilityBlock key={`${capability.task}-${index}`} capability={capability} c={c}/>)}
     <RawFields detail={detail} c={c}/>
-    {medical?.undetermined && <details className="panel-more"><summary>{c.undetermined}</summary><p>{e(medical.undetermined)}</p></details>}
   </Panel>;
 }
 
