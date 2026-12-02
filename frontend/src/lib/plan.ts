@@ -41,7 +41,7 @@ export function formatPlan(items: readonly PlanItem[]): string {
 }
 
 /** Upstream CLI install guide (Sage-Med-Harness, docs/ecosystem-release.md). */
-export const SETUP_GUIDE_URL = "https://github.com/uni-medical/Sage-Med-Harness/blob/integrate/docs/ecosystem-release.md#install-the-cli";
+export const SETUP_GUIDE_URL = "https://github.com/uni-medical/Sage-Med-Harness/blob/main/docs/ecosystem-release.md#install-the-cli";
 
 const SCRIPT_COPY = {
   en: { header: (count: number) => `Plan: ${count} components (Sage-Med-Harness)`, setup: `Install sagemed-cli first (Node.js 24.9+): npm install -g sagemed-cli · ${SETUP_GUIDE_URL}`, missing: (name: string, repo: string) => `${name}: no upstream install entry; get it from https://github.com/${repo}` },

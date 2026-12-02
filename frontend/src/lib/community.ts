@@ -9,8 +9,9 @@ export const CONTACTS: readonly { name: string; email: string }[] = [
   { name: "Ziyan Huang", email: "huangziyan@pjlab.org.cn" },
 ];
 
-export const ISSUES_URL = `https://github.com/${UPSTREAM_REPOSITORY}/issues`;
-export const PULLS_URL = `https://github.com/${UPSTREAM_REPOSITORY}/pulls`;
+export const UPSTREAM_URL = `https://github.com/${UPSTREAM_REPOSITORY}`;
+export const ISSUES_URL = `${UPSTREAM_URL}/issues`;
+export const PULLS_URL = `${UPSTREAM_URL}/pulls`;
 
 export type ContributionKey = "component" | "paper" | "audit" | "site";
 export const CONTRIBUTION_KEYS: readonly ContributionKey[] = ["component", "paper", "audit", "site"];

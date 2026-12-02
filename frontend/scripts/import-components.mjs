@@ -129,7 +129,7 @@ function main() {
   const collisions = paperEntries.filter(entry => entryIds.has(entry.id)).map(entry => entry.id);
   if (collisions.length) throw new Error(`paper plugin ids collide with catalogue ids: ${collisions.slice(0, 5).join(", ")}`);
   const paperStats = { entries: paperEntries.length, linked: paperEntries.filter(entry => paperCardArchive.cards[entry.id]).length };
-  const paperUpstream = { repository: lock.repository, commit: lock.sources.paperPlugins.commit };
+  const paperUpstream = { repository: lock.repository, commit: lock.sources.paperPlugins.commit, linkRef: lock.linkRef };
   for (const entry of [...paperEntries].sort((a, b) => a.id.localeCompare(b.id))) {
     const archived = paperCardArchive.cards[entry.id];
     const publicCard = archived ? { ...archived, footer: [] } : null;

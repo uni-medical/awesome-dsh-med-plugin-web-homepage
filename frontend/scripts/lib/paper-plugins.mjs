@@ -124,10 +124,13 @@ export function toPaperPluginSummary(entry, repo, publicCard) {
   };
 }
 
-/** Full record loaded when a detail dialog opens. `upstream` = { repository, commit } of the inventory. */
+/**
+ * Full record loaded when a detail dialog opens. `upstream` = { repository, commit, linkRef? } of the inventory.
+ * Source links use `linkRef` (a branch) when given: upstream rewrites its history, so commit links stop resolving.
+ */
 export function toPaperPluginDetail(entry, upstream, publicCard) {
   const definition = entry.locator?.definition_file;
-  const blob = (path) => `https://github.com/${upstream.repository}/blob/${upstream.commit}/data/${path}`;
+  const blob = (path) => `https://github.com/${upstream.repository}/blob/${upstream.linkRef ?? upstream.commit}/data/${path}`;
   return {
     id: entry.id,
     name: paperPluginTitle(entry.name),
