@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTACTS, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, UPSTREAM_REPOSITORY, communityCopy, issueUrl } from "../src/lib/community";
+import { CONTACTS, CONTRIBUTION_KEYS, ISSUES_URL, PULLS_URL, UPSTREAM_REPOSITORY, UPSTREAM_URL, communityCopy, issueUrl } from "../src/lib/community";
 
 describe("community page", () => {
   it("offers the same structure in both languages", () => {
@@ -16,6 +16,7 @@ describe("community page", () => {
 
   it("sends every contribution route to the Sage-Med-Harness repository with a pre-filled issue", () => {
     expect(UPSTREAM_REPOSITORY).toBe("uni-medical/Sage-Med-Harness");
+    expect(UPSTREAM_URL).toBe("https://github.com/uni-medical/Sage-Med-Harness");
     expect(ISSUES_URL).toBe("https://github.com/uni-medical/Sage-Med-Harness/issues");
     expect(PULLS_URL).toBe("https://github.com/uni-medical/Sage-Med-Harness/pulls");
     for (const key of CONTRIBUTION_KEYS) {

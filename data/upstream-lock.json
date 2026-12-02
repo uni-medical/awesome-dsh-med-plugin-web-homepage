@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "repository": "uni-medical/Sage-Med-Harness",
   "cloneUrl": "git@github.com:uni-medical/Sage-Med-Harness.git",
+  "linkRef": "main",
   "sources": {
     "entries": {
       "branch": "integrate",

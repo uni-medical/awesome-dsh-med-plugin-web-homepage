@@ -95,6 +95,11 @@ describe("paper mechanism plugins: public records", () => {
     expect(detail.description).toBe(entry().description);
   });
 
+  it("links the source file on a branch when the lock gives one", () => {
+    const detail = toPaperPluginDetail(entry(), { ...UPSTREAM, linkRef: "main" }, null);
+    expect(detail.sourceUrl).toBe(`https://github.com/${UPSTREAM.repository}/blob/main/data/formal-inventory/plugins/cdcd7f9826fe4f5b657cecf6/84d7/index.mjs`);
+  });
+
   it("does not export a non-https paper link", () => {
     const detail = toPaperPluginDetail(entry({ source: { label: "X", title: "T", url: "javascript:alert(1)" } }), UPSTREAM, null);
     expect(detail.paper).toEqual({ label: "X", title: "T", url: null });

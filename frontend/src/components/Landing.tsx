@@ -2,10 +2,11 @@ import { Link } from "react-router-dom";
 import { Brand } from "./Brand";
 import { ComponentConstellation } from "./ComponentConstellation";
 import { ThemeToggle } from "./ThemeToggle";
+import { UPSTREAM_URL } from "../lib/community";
 import { landingCopy } from "../lib/landing";
 import { useUiLanguage } from "../state/useUiLanguage";
 
-const repositoryUrl = "https://github.com/uni-medical/sage-med-harness-homepage";
+const repositoryUrl = UPSTREAM_URL;
 
 export function LandingHeader() {
   const { zh, toggleLocale } = useUiLanguage();
