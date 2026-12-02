@@ -26,7 +26,15 @@ export interface WorkspacePreferences {
   focusDetails: boolean;
 }
 
-export const PREFERENCES_KEY = "medical-workbench.preferences.v1";
+export const PREFERENCES_KEY = "medical-workbench.preferences.v2";
+/** Earlier builds defaulted to Chinese and saved that on every visit, so a v1 locale is not a real choice. */
+export const LEGACY_PREFERENCES_KEY = "medical-workbench.preferences.v1";
+
+/** Saved preferences; v1 keeps its other settings but starts again in English. */
+export function loadPreferences(current: string | null, legacy: string | null): WorkspacePreferences {
+  if (current !== null) return parsePreferences(current);
+  return { ...parsePreferences(legacy), locale: DEFAULT_PREFERENCES.locale };
+}
 export const DEFAULT_PREFERENCES: WorkspacePreferences = {
   version: 1, locale: "en", defaultView: "cards", density: "comfortable", motion: "system", theme: "dark",
   splitRatio: DEFAULT_SPLIT_RATIO, rememberSplitRatio: true, focusDetails: true,

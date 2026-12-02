@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useState, type R
 import type { ComponentSummary } from "../lib/components";
 import { PLAN_KEY, PLAN_LIMIT, parsePlan, removePlanItem, serialisePlan, togglePlanItem, type PlanItem } from "../lib/plan";
 import { applyTheme } from "../lib/theme";
-import { DEFAULT_PREFERENCES, PREFERENCES_KEY, parsePreferences, type WorkspacePreferences } from "../lib/workspace";
+import { DEFAULT_PREFERENCES, LEGACY_PREFERENCES_KEY, PREFERENCES_KEY, loadPreferences, parsePreferences, type WorkspacePreferences } from "../lib/workspace";
 
 interface WorkspaceValue {
   preferences: WorkspacePreferences;
@@ -16,7 +16,7 @@ interface WorkspaceValue {
 }
 
 const WorkspaceContext = createContext<WorkspaceValue | null>(null);
-const readPreferences = () => { try { return typeof window === "undefined" ? DEFAULT_PREFERENCES : parsePreferences(localStorage.getItem(PREFERENCES_KEY)); } catch { return { ...DEFAULT_PREFERENCES }; } };
+const readPreferences = () => { try { return typeof window === "undefined" ? DEFAULT_PREFERENCES : loadPreferences(localStorage.getItem(PREFERENCES_KEY), localStorage.getItem(LEGACY_PREFERENCES_KEY)); } catch { return { ...DEFAULT_PREFERENCES }; } };
 const readPlan = () => { try { return typeof window === "undefined" ? [] : parsePlan(localStorage.getItem(PLAN_KEY)); } catch { return []; } };
 const safelyStore = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* The workspace remains usable without persistence. */ } };
 
