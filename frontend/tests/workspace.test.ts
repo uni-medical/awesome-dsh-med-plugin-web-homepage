@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PREFERENCES, clampSplitRatio, parsePreferences } from "../src/lib/workspace";
+import { DEFAULT_PREFERENCES, clampSplitRatio, loadPreferences, parsePreferences } from "../src/lib/workspace";
 import { translate } from "../src/lib/i18n";
 
 describe("workspace preferences", () => {
@@ -42,5 +42,22 @@ describe("workspace preferences", () => {
     expect(clampSplitRatio(10)).toBe(40);
     expect(clampSplitRatio(95)).toBe(70);
     expect(clampSplitRatio(Number.NaN)).toBe(56);
+  });
+});
+
+describe("loadPreferences", () => {
+  it("starts in English for a first visit", () => {
+    expect(loadPreferences(null, null).locale).toBe("en");
+  });
+
+  it("drops the Chinese locale saved by earlier builds but keeps other v1 settings", () => {
+    const legacy = JSON.stringify({ ...DEFAULT_PREFERENCES, locale: "zh", theme: "light" });
+    const loaded = loadPreferences(null, legacy);
+    expect(loaded.locale).toBe("en");
+    expect(loaded.theme).toBe("light");
+  });
+
+  it("keeps a Chinese choice saved under the current key", () => {
+    expect(loadPreferences(JSON.stringify({ ...DEFAULT_PREFERENCES, locale: "zh" }), null).locale).toBe("zh");
   });
 });

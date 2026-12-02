@@ -4,7 +4,7 @@
 (function () {
   let theme = "dark";
   try {
-    const saved = JSON.parse(localStorage.getItem("medical-workbench.preferences.v1"));
+    const saved = JSON.parse(localStorage.getItem("medical-workbench.preferences.v2") ?? localStorage.getItem("medical-workbench.preferences.v1"));
     if (saved && saved.version === 1 && saved.theme === "light") theme = "light";
   } catch { /* A blocked or damaged store keeps the original dark default. */ }
   document.documentElement.dataset.theme = theme;
