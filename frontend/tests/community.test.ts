@@ -29,7 +29,7 @@ describe("community page", () => {
 
   it("lists the two contacts by name and email: Jiashi Lin, then Ziyan Huang", () => {
     expect(CONTACTS.map(contact => [contact.name, contact.email])).toEqual([
-      ["Jiashi Lin", "linjiashi01@outlook.com"],
+      ["Jiashi Lin", "linjiashi@pjlab.org.cn"],
       ["Ziyan Huang", "huangziyan@pjlab.org.cn"],
     ]);
     expect(JSON.stringify(communityCopy)).not.toMatch(/Paper2Plugin|admission|准入|不代表/);
