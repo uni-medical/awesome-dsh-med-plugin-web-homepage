@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { domainGroup, marketCardToCard, toComponentDetail, toComponentSummary, toPublicCard } from "../scripts/lib/public-fields.mjs";
+import { DOMAIN_GROUPS } from "../src/lib/components";
+import { MARKET_DOMAINS, domainGroup, marketCardToCard, toComponentDetail, toComponentSummary, toPublicCard } from "../scripts/lib/public-fields.mjs";
 import { shardOf as scriptShardOf } from "../scripts/lib/shard.mjs";
 import { DETAIL_SHARD_COUNT, shardOf } from "../src/lib/shard";
 
@@ -69,13 +70,13 @@ describe("summary and detail records", () => {
     expect(detail.capabilities[0]).toEqual({ domain: "literature", subdomain: "search", task: "literature-search", inputs: ["query"], outputs: ["records"], databases: ["PubMed"] });
   });
 
-  it("maps upstream domains onto the six market groups", () => {
-    expect(domainGroup("genomics")).toBe("omics");
-    expect(domainGroup("pharmacology")).toBe("drug");
-    expect(domainGroup("clinical-research")).toBe("clinical");
-    expect(domainGroup("medical-imaging")).toBe("imaging");
-    expect(domainGroup("literature")).toBe("literature");
-    expect(domainGroup("astrodynamics")).toBe("tools");
+  it("keeps the 14 upstream taxonomy domains and files other labels under general", () => {
+    expect(MARKET_DOMAINS).toHaveLength(14);
+    expect([...MARKET_DOMAINS]).toEqual([...DOMAIN_GROUPS]);
+    expect(domainGroup("genomics")).toBe("genomics");
+    expect(domainGroup("clinical-research")).toBe("clinical-research");
+    expect(domainGroup("cheminformatics")).toBe("general");
+    expect(domainGroup("astrodynamics")).toBe("general");
   });
 });
 

@@ -3,7 +3,7 @@ import { createComponentClient } from "../src/api/componentClient";
 import { parseComponentDetail, parseComponentDetailShard, parseComponentIndex } from "../src/lib/components";
 import { shardOf } from "../src/lib/shard";
 
-const summary = { id: "cli:o/r/a", name: "A", type: "cli", repo: "O/R", description: "d", tags: [], group: "tools", domain: "general", tasks: [], risk: null, functionPrimary: null };
+const summary = { id: "cli:o/r/a", name: "A", type: "cli", repo: "O/R", description: "d", tags: [], group: "general", domain: "general", tasks: [], risk: null, functionPrimary: null };
 const detail = {
   id: "cli:o/r/a", name: "A", type: "cli", repo: "O/R", provider: "cli:o/r", sourceName: "a", sourceUrl: "https://github.com/O/R", repositoryUrl: "https://github.com/O/R",
   license: null, callable: true, aliases: [], description: "d", tags: [], capabilities: [{ domain: "general", subdomain: "s", task: "t", inputs: ["q"], outputs: [], databases: [] }],

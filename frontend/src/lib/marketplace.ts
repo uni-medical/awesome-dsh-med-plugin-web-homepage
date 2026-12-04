@@ -1,4 +1,4 @@
-import type { ComponentSummary } from "./components";
+import { DOMAIN_GROUPS, type ComponentSummary } from "./components";
 import { expandQueryTerms } from "./capabilitySearch";
 
 /** URL parameters owned by the component list filters. */
@@ -7,6 +7,7 @@ export const FILTER_KEYS = ["q", "layer", "group", "type", "risk", "fn", "mech"]
 export const CAPABILITY_LAYER = "capability";
 /** Former group for mechanism plugins; kept so old links still list them. */
 const LEGACY_MECHANISM_GROUP = "mechanisms";
+const KNOWN_GROUPS = new Set<string>(DOMAIN_GROUPS);
 /** Value of the `risk` filter for components without a verified evaluation. */
 export const NOT_EVALUATED = "none";
 export const PAGE_SIZE = 60;
@@ -47,7 +48,8 @@ export function filterQueryString(params: URLSearchParams): string {
 export function filterComponents(indexed: readonly IndexedComponent[], params: URLSearchParams, ignore: string[] = []): ComponentSummary[] {
   const read = (key: string) => (ignore.includes(key) ? [] : params.getAll(key).filter(Boolean));
   const compiled = compileQuery(ignore.includes("q") ? "" : params.get("q") ?? "");
-  const [group] = read("group");
+  // Groups from the former six-group scheme (such as `omics`) no longer exist and are ignored.
+  const [group] = read("group").filter(value => value === LEGACY_MECHANISM_GROUP || KNOWN_GROUPS.has(value));
   const types = new Set(read("type"));
   const risks = new Set(read("risk"));
   const [fn] = read("fn");

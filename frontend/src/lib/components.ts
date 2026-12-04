@@ -6,7 +6,8 @@ import { REPO_PATH } from "./shell";
 export const COMPONENT_TYPES = ["skill", "mcp", "cli", "dsh-plugin"] as const;
 export type ComponentType = (typeof COMPONENT_TYPES)[number];
 
-export const DOMAIN_GROUPS = ["literature", "omics", "drug", "clinical", "imaging", "tools"] as const;
+/** The 14 domains of upstream data/taxonomy/v1.json (scripts/lib/public-fields.mjs MARKET_DOMAINS). */
+export const DOMAIN_GROUPS = ["literature", "genomics", "transcriptomics", "proteomics", "metabolomics", "molecular-biology", "bioinformatics", "pharmacology", "clinical-medicine", "clinical-research", "health-data", "public-health", "medical-imaging", "general"] as const;
 export type DomainGroup = (typeof DOMAIN_GROUPS)[number];
 
 export const RISK_LEVELS = ["green", "amber", "red", "grey"] as const;

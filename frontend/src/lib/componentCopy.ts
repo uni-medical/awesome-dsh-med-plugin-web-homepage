@@ -307,8 +307,16 @@ export const TYPE_LABELS: Record<"en" | "zh", Record<ComponentType, string>> = {
 };
 
 export const GROUP_LABELS: Record<"en" | "zh", Record<DomainGroup, string>> = {
-  en: { literature: "Literature & evidence", omics: "Omics analysis", drug: "Drug research", clinical: "Clinical & health", imaging: "Imaging & signals", tools: "General & research tools" },
-  zh: { literature: "文献与证据", omics: "组学分析", drug: "药物研究", clinical: "临床与健康", imaging: "影像与信号", tools: "通用与科研工具" },
+  en: {
+    literature: "Literature", genomics: "Genomics", transcriptomics: "Transcriptomics", proteomics: "Proteomics", metabolomics: "Metabolomics",
+    "molecular-biology": "Molecular biology", bioinformatics: "Bioinformatics", pharmacology: "Pharmacology", "clinical-medicine": "Clinical medicine",
+    "clinical-research": "Clinical research", "health-data": "Health data", "public-health": "Public health", "medical-imaging": "Medical imaging", general: "General",
+  },
+  zh: {
+    literature: "文献", genomics: "基因组学", transcriptomics: "转录组学", proteomics: "蛋白质组学", metabolomics: "代谢组学",
+    "molecular-biology": "分子生物学", bioinformatics: "生物信息学", pharmacology: "药理学", "clinical-medicine": "临床医学",
+    "clinical-research": "临床研究", "health-data": "健康数据", "public-health": "公共卫生", "medical-imaging": "医学影像", general: "通用",
+  },
 };
 
 /** The four runtime mechanism classes, named as in the project's harness overview. */
