@@ -5,12 +5,12 @@ import { searchText } from "../src/lib/components";
 import { countBy, filterComponents, matchesQuery, rankByName, toggleMultiValue } from "../src/lib/marketplace";
 
 const summary = (overrides: Partial<ComponentSummary>): ComponentSummary => ({
-  id: "skill:o/r/x", name: "x", type: "skill", repo: "O/R", description: "", tags: [], group: "tools", domain: "general", tasks: [], risk: null, functionPrimary: null, functionLabels: [], ...overrides,
+  id: "skill:o/r/x", name: "x", type: "skill", repo: "O/R", description: "", tags: [], group: "general", domain: "general", tasks: [], risk: null, functionPrimary: null, functionLabels: [], ...overrides,
 });
 
 const items = [
   summary({ id: "mcp:a/pubmed/search", name: "PubMed Search", type: "mcp", group: "literature", domain: "literature", description: "Search PubMed abstracts", risk: "green", functionPrimary: "数据检索与查询" }),
-  summary({ id: "skill:b/scanpy/qc", name: "Single-cell QC", type: "skill", group: "omics", domain: "transcriptomics", tags: ["single-cell"], risk: "red", functionPrimary: "分析流程" }),
+  summary({ id: "skill:b/scanpy/qc", name: "Single-cell QC", type: "skill", group: "transcriptomics", domain: "transcriptomics", tags: ["single-cell"], risk: "red", functionPrimary: "分析流程" }),
   summary({ id: "cli:c/tool/x", name: "Citation tool", type: "cli", group: "literature", domain: "literature", tasks: ["citation-management"] }),
 ];
 const indexed = items.map(item => ({ item, text: searchText(item) }));
@@ -32,28 +32,30 @@ describe("component list filters", () => {
     expect(ids("group=literature")).toEqual(["mcp:a/pubmed/search", "cli:c/tool/x"]);
     expect(ids("type=skill&type=cli")).toEqual(["skill:b/scanpy/qc", "cli:c/tool/x"]);
     expect(ids("risk=none")).toEqual(["cli:c/tool/x"]);
-    expect(ids("risk=green&risk=red&group=omics")).toEqual(["skill:b/scanpy/qc"]);
+    expect(ids("risk=green&risk=red&group=transcriptomics")).toEqual(["skill:b/scanpy/qc"]);
     expect(ids(`fn=${encodeURIComponent("分析流程")}`)).toEqual(["skill:b/scanpy/qc"]);
   });
 
   it("separates the capability environment from runtime mechanisms", () => {
     const layered = [
-      { item: summary({ id: "t", name: "Tool", group: "clinical" }), text: "tool" },
-      { item: summary({ id: "m", name: "Memory", type: "dsh-plugin", group: "clinical", mechanism: "contextMemory" }), text: "memory" },
-      { item: summary({ id: "n", name: "Native", type: "dsh-plugin", group: "tools", mechanism: "orchestration", native: true }), text: "native" },
+      { item: summary({ id: "t", name: "Tool", group: "clinical-medicine" }), text: "tool" },
+      { item: summary({ id: "m", name: "Memory", type: "dsh-plugin", group: "clinical-medicine", mechanism: "contextMemory" }), text: "memory" },
+      { item: summary({ id: "n", name: "Native", type: "dsh-plugin", group: "general", mechanism: "orchestration", native: true }), text: "native" },
     ];
     const pick = (query: string) => filterComponents(layered, new URLSearchParams(query)).map(item => item.id);
     expect(pick("layer=capability")).toEqual(["t"]);
-    expect(pick("mech=contextMemory&group=clinical")).toEqual(["m"]);
-    expect(pick("group=clinical")).toEqual(["t", "m"]);
+    expect(pick("mech=contextMemory&group=clinical-medicine")).toEqual(["m"]);
+    expect(pick("group=clinical-medicine")).toEqual(["t", "m"]);
     // Old links that used the former "mechanisms" group still list mechanisms.
     expect(pick("group=mechanisms")).toEqual(["m"]);
+    // Six-group links from before the 14-domain taxonomy (such as group=omics) list everything.
+    expect(pick("group=omics")).toEqual(["t", "m"]);
     // Native DSH controls never appear in the list.
     expect(pick("")).toEqual(["t", "m"]);
   });
 
   it("can ignore one facet so its counts reflect the other filters", () => {
-    expect(ids("group=omics&type=mcp", ["type"])).toEqual(["skill:b/scanpy/qc"]);
+    expect(ids("group=transcriptomics&type=mcp", ["type"])).toEqual(["skill:b/scanpy/qc"]);
     expect(countBy(items, item => item.functionPrimary)).toEqual(new Map([["数据检索与查询", 1], ["分析流程", 1]]));
   });
 
@@ -63,10 +65,10 @@ describe("component list filters", () => {
   });
 
   it("toggles repeated query values without disturbing other filters", () => {
-    const params = new URLSearchParams("group=omics&type=skill&type=mcp");
+    const params = new URLSearchParams("group=genomics&type=skill&type=mcp");
     const removed = toggleMultiValue(params, "type", "skill");
     expect(removed.getAll("type")).toEqual(["mcp"]);
-    expect(removed.get("group")).toBe("omics");
+    expect(removed.get("group")).toBe("genomics");
     expect(toggleMultiValue(removed, "type", "cli").getAll("type")).toEqual(["mcp", "cli"]);
   });
 });

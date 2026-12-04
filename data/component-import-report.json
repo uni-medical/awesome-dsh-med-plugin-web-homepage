@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "frontendBaseCommit": "96fa379f7a582158fb941969b5dee41a5053cf9f",
+  "frontendBaseCommit": "ef183d20abc11e863929274f6438f2d2f720a34a",
   "upstreamRepository": "uni-medical/Sage-Med-Harness",
   "upstream": {
     "entries": {
@@ -126,9 +126,9 @@
     }
   },
   "outputs": {
-    "indexBytes": 8298203,
+    "indexBytes": 8364761,
     "detailShards": 128,
-    "detailBytes": 41292456,
-    "largestShardBytes": 415880
+    "detailBytes": 41276904,
+    "largestShardBytes": 415700
   }
 }

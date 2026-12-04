@@ -10,18 +10,13 @@ const MAX_DESCRIPTION = 320;
 const MAX_TAGS = 8;
 const MAX_TASKS = 3;
 
-const GROUP_DOMAINS = {
-  literature: ["literature", "scientific-research", "scientific-writing", "academic-writing", "writing", "science-communication", "patents", "intellectual-property", "information-retrieval", "web-research", "web-search", "research-funding"],
-  omics: ["genomics", "bioinformatics", "transcriptomics", "proteomics", "metabolomics", "molecular-biology", "microbiome", "microbiology", "immunology", "epigenomics", "immunogenomics", "immunoinformatics", "structural-biology", "systems-biology", "biology"],
-  drug: ["pharmacology", "cheminformatics", "chemistry", "computational-chemistry", "toxicology"],
-  clinical: ["clinical-medicine", "clinical-research", "health-data", "public-health", "regulatory-affairs", "regulatory", "oncology", "mental-health", "medical-education", "medical-devices", "neuroscience"],
-  imaging: ["medical-imaging", "bioimaging", "computer-vision"],
-};
-const DOMAIN_TO_GROUP = new Map(Object.entries(GROUP_DOMAINS).flatMap(([group, domains]) => domains.map(domain => [domain, group])));
+/** The 14 domains of upstream data/taxonomy/v1.json, in market display order. */
+export const MARKET_DOMAINS = ["literature", "genomics", "transcriptomics", "proteomics", "metabolomics", "molecular-biology", "bioinformatics", "pharmacology", "clinical-medicine", "clinical-research", "health-data", "public-health", "medical-imaging", "general"];
+const KNOWN_DOMAINS = new Set(MARKET_DOMAINS);
 
-/** One of literature | omics | drug | clinical | imaging | tools. */
+/** The upstream domain itself; labels outside the 14-domain taxonomy count as general. */
 export function domainGroup(domain) {
-  return DOMAIN_TO_GROUP.get(domain) ?? "tools";
+  return KNOWN_DOMAINS.has(domain) ? domain : "general";
 }
 
 const asLabel = (value) => {

@@ -72,7 +72,7 @@ describe("paper mechanism plugins: public records", () => {
     const summary = toPaperPluginSummary(entry(), UPSTREAM.repository, publicCard);
     expect(summary).toMatchObject({
       id: entry().id, name: "上下文预算监控与历史摘要扩展", type: "dsh-plugin", repo: UPSTREAM.repository,
-      group: "clinical", domain: "agent-mechanism", mechanism: "contextMemory", paper: "MedicalHarness",
+      group: "clinical-medicine", domain: "agent-mechanism", mechanism: "contextMemory", paper: "MedicalHarness",
       risk: "green", functionPrimary: "智能体编排", functionLabels: ["智能体运行与评测编排"],
     });
     expect(summary.description.length).toBeLessThanOrEqual(320);
@@ -111,8 +111,8 @@ describe("paper mechanism plugins in the app", () => {
 
   it("keeps a valid role and paper and drops an invalid role", () => {
     const index = parseComponentIndex({ schemaVersion: "2", components: [
-      { ...base, id: "a", group: "tools", mechanism: "permissions", paper: "GuardAgent" },
-      { ...base, id: "b", group: "tools", mechanism: "bogus", paper: 3 },
+      { ...base, id: "a", group: "general", mechanism: "permissions", paper: "GuardAgent" },
+      { ...base, id: "b", group: "general", mechanism: "bogus", paper: 3 },
     ] });
     expect(index.components.map(item => [item.mechanism, item.paper])).toEqual([["permissions", "GuardAgent"], [null, null]]);
     expect(index.skipped).toBe(0);
@@ -120,9 +120,9 @@ describe("paper mechanism plugins in the app", () => {
 
   it("filters and counts by mechanism role, and searches the paper name", () => {
     const items: ComponentSummary[] = [
-      { ...base, id: "m1", group: "omics", mechanism: "contextMemory", paper: "CellVoyager" } as ComponentSummary,
-      { ...base, id: "m2", group: "clinical", mechanism: "orchestration", paper: "AutoBA" } as ComponentSummary,
-      { ...base, id: "t1", type: "mcp", group: "tools" } as ComponentSummary,
+      { ...base, id: "m1", group: "transcriptomics", mechanism: "contextMemory", paper: "CellVoyager" } as ComponentSummary,
+      { ...base, id: "m2", group: "clinical-medicine", mechanism: "orchestration", paper: "AutoBA" } as ComponentSummary,
+      { ...base, id: "t1", type: "mcp", group: "general" } as ComponentSummary,
     ];
     const indexed = items.map(item => ({ item, text: searchText(item) }));
     expect(filterComponents(indexed, new URLSearchParams("mech=contextMemory")).map(item => item.id)).toEqual(["m1"]);
@@ -149,7 +149,7 @@ describe("paper plugin relations", () => {
   it("builds a native mechanism record whose role follows the plugins that replace it", () => {
     const relations = [{ type: "alternative_to", from: NATIVE.id, to: plugin, condition: "仅当…" }];
     const [record] = nativeMechanismRecords([NATIVE], relations, roles);
-    expect(record.summary).toMatchObject({ id: NATIVE.id, name: "@deepseek-ai/dsh-agent-loop", type: "dsh-plugin", repo: "deepseek-ai/deepseek-harness", group: "tools", mechanism: "orchestration", native: true, risk: null, paper: null });
+    expect(record.summary).toMatchObject({ id: NATIVE.id, name: "@deepseek-ai/dsh-agent-loop", type: "dsh-plugin", repo: "deepseek-ai/deepseek-harness", group: "general", mechanism: "orchestration", native: true, risk: null, paper: null });
     expect(record.detail).toMatchObject({ id: NATIVE.id, native: true, install: null, sourceUrl: `https://github.com/deepseek-ai/deepseek-harness/tree/${NATIVE.revision}` });
   });
 
@@ -176,7 +176,7 @@ describe("paper plugin relations", () => {
 
 describe("native mechanisms in the app", () => {
   it("keeps the native flag on list and detail records", () => {
-    const base = { id: "n", name: "@deepseek-ai/dsh-agent-loop", type: "dsh-plugin", repo: "deepseek-ai/deepseek-harness", description: "", tags: [], group: "tools", domain: "agent-mechanism", tasks: [], risk: null, functionPrimary: null, functionLabels: [], mechanism: "orchestration", native: true };
+    const base = { id: "n", name: "@deepseek-ai/dsh-agent-loop", type: "dsh-plugin", repo: "deepseek-ai/deepseek-harness", description: "", tags: [], group: "general", domain: "agent-mechanism", tasks: [], risk: null, functionPrimary: null, functionLabels: [], mechanism: "orchestration", native: true };
     expect(parseComponentIndex({ schemaVersion: "2", components: [base] }).components[0].native).toBe(true);
     expect(parseComponentDetail({ ...base, native: true })?.native).toBe(true);
     expect(parseComponentDetail({ ...base, native: "yes" })?.native).toBe(false);
@@ -188,17 +188,17 @@ describe("domain groups of mechanism plugins", () => {
   const card = (subLabels: string[]) => ({ function: { subLabels } });
 
   it("takes the domain from the source paper title, with whole-word matches", () => {
-    expect(paperDomainGroup(withPaper("PathAgent: whole slide pathology agent"), null)).toBe("imaging");
-    expect(paperDomainGroup(withPaper("ChemCrow: augmenting LLMs with chemistry tools"), null)).toBe("drug");
-    expect(paperDomainGroup(withPaper("CellVoyager: single-cell analysis agent"), null)).toBe("omics");
-    expect(paperDomainGroup(withPaper("Agent Hospital: a simulacrum of hospital"), null)).toBe("clinical");
+    expect(paperDomainGroup(withPaper("PathAgent: whole slide pathology agent"), null)).toBe("medical-imaging");
+    expect(paperDomainGroup(withPaper("ChemCrow: augmenting LLMs with chemistry tools"), null)).toBe("pharmacology");
+    expect(paperDomainGroup(withPaper("CellVoyager: single-cell analysis agent"), null)).toBe("transcriptomics");
+    expect(paperDomainGroup(withPaper("Agent Hospital: a simulacrum of hospital"), null)).toBe("clinical-medicine");
     expect(paperDomainGroup(withPaper("PaperQA2: literature synthesis"), null)).toBe("literature");
     // "context" and "orchestration" must not count as CT.
-    expect(paperDomainGroup(withPaper("Context orchestration for agents"), null)).toBe("tools");
+    expect(paperDomainGroup(withPaper("Context orchestration for agents"), null)).toBe("general");
   });
 
-  it("falls back to the card's function subcategories, then to general tools", () => {
-    expect(paperDomainGroup(withPaper("A generic agent"), card(["临床与健康管理"]))).toBe("clinical");
-    expect(paperDomainGroup(withPaper("A generic agent"), card(["智能体运行与评测编排"]))).toBe("tools");
+  it("falls back to the card's function subcategories, then to general", () => {
+    expect(paperDomainGroup(withPaper("A generic agent"), card(["临床与健康管理"]))).toBe("clinical-medicine");
+    expect(paperDomainGroup(withPaper("A generic agent"), card(["智能体运行与评测编排"]))).toBe("general");
   });
 });

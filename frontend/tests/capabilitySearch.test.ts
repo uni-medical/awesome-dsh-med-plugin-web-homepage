@@ -14,7 +14,7 @@ const catalogue = [
   summary("b", "PubMed Search", { description: "Query PubMed abstracts", tags: ["pubmed"], risk: "green" }),
   summary("c", "Get Full Text", { description: "Retrieve full text from PubMed Central", tags: ["pubmed", "full-text"] }),
   summary("d", "Citation tracker", { description: "Trace citations of a paper", tags: ["citation"] }),
-  summary("e", "Variant caller", { description: "Call variants from sequencing reads", tags: ["genomics"], domain: "genomics", group: "omics" }),
+  summary("e", "Variant caller", { description: "Call variants from sequencing reads", tags: ["genomics"], domain: "genomics", group: "genomics" }),
 ];
 
 describe("query terms", () => {
